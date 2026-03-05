@@ -3,7 +3,6 @@
 import { list } from '@keystone-6/core'
 import { allowAll } from '@keystone-6/core/access'
 import { text, relationship, timestamp, select } from '@keystone-6/core/fields'
-import { document } from '@keystone-6/fields-document'
 
 export const issuePriority = {
   low: 'low',
@@ -30,10 +29,7 @@ export const Issue = list({
       many: false,
     }),
     title: text({ validation: { isRequired: true } }),
-    description: document({
-      formatting: true,
-      dividers: true,
-    }),
+    description: text({ ui: { displayMode: 'textarea' } }),
     priority: select({
       type: 'enum',
       options: [
@@ -53,10 +49,7 @@ export const Issue = list({
       ],
       defaultValue: issueStatus.open,
     }),
-    resolution: document({
-      formatting: true,
-      dividers: true,
-    }),
+    resolution: text({ ui: { displayMode: 'textarea' } }),
     reportedAt: timestamp({ defaultValue: { kind: 'now' } }),
     resolvedAt: timestamp(),
   },

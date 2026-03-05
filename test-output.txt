@@ -1,0 +1,1869 @@
+
+> keystone-app@1.0.3 test
+> cucumber-js
+
+🚀 Starting test suite...
+[94m[1mFeature:[22m[39m [94m[4mBooking Calendar Management[24m[39m [2m# tests/features/booking-calendar.feature:2[22m
+
+  [90mAs an admin[39m
+  [90mI want to view and manage bookings on a calendar[39m
+  [90mSo that I can track property occupancy[39m
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin creates a booking[24m[39m [2m# tests/features/booking-calendar.feature:21[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mWhen[39m I create a booking from "2026-06-01 15:00" to "2026-06-07 12:00" for guest "John Doe" in unit "Ocean Suite"
+    [36mThen[39m the booking should be saved with status "confirmed"
+    [36mAnd[39m the unit should show as occupied from "2026-06-01 15:00" to "2026-06-07 14:00"
+🏁 Finished scenario: Admin creates a booking
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views individual unit calendar[24m[39m [2m# tests/features/booking-calendar.feature:26[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m the following bookings exist:
+      [90m│[39m [90m[3munit[23m[39m        [90m│[39m [90m[3mguest[23m[39m      [90m│[39m [90m[3mcheck_in[23m[39m         [90m│[39m [90m[3mcheck_out[23m[39m        [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3m2026-06-01 15:00[23m[39m [90m│[39m [90m[3m2026-06-07 12:00[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3m2026-06-15 15:00[23m[39m [90m│[39m [90m[3m2026-06-20 12:00[23m[39m [90m│[39m
+    [36mWhen[39m I view the calendar for unit "Ocean Suite"
+    [36mThen[39m I should see occupancy from June 1-7
+    [36mAnd[39m I should see occupancy from June 15-20
+    [36mAnd[39m I should see availability between bookings
+🏁 Finished scenario: Admin views individual unit calendar
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views master calendar[24m[39m [2m# tests/features/booking-calendar.feature:36[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m the following bookings exist:
+      [90m│[39m [90m[3munit[23m[39m          [90m│[39m [90m[3mguest[23m[39m      [90m│[39m [90m[3mcheck_in[23m[39m         [90m│[39m [90m[3mcheck_out[23m[39m        [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3m2026-06-01 15:00[23m[39m [90m│[39m [90m[3m2026-06-07 12:00[23m[39m [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3m2026-06-03 15:00[23m[39m [90m│[39m [90m[3m2026-06-10 12:00[23m[39m [90m│[39m
+    [36mWhen[39m I view the master calendar
+    [36mThen[39m I should see all units with their occupancy
+    [36mAnd[39m I should see that bookings do not overlap
+🏁 Finished scenario: Admin views master calendar
+
+  [36m[1mScenario:[22m[39m [36m[4mBooking prevents overlapping dates[24m[39m [2m# tests/features/booking-calendar.feature:45[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for unit "Ocean Suite" from "2026-06-01 15:00" to "2026-06-07 12:00"
+    [36mWhen[39m I try to create a booking for "2026-06-05 15:00" to "2026-06-10 12:00" in unit "Ocean Suite"
+    [36mThen[39m I should see an error "Dates conflict with existing booking"
+    [36mAnd[39m the booking should not be created
+🏁 Finished scenario: Booking prevents overlapping dates
+
+  [36m[1mScenario:[22m[39m [36m[4mBooking prevents exact date overlap[24m[39m [2m# tests/features/booking-calendar.feature:51[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for unit "Ocean Suite" from "2026-06-01 15:00" to "2026-06-07 12:00"
+    [36mWhen[39m I try to create a booking for "2026-06-01 15:00" to "2026-06-07 12:00" in unit "Ocean Suite"
+    [36mThen[39m I should see an error "Dates conflict with existing booking"
+    [36mAnd[39m the booking should not be created
+🏁 Finished scenario: Booking prevents exact date overlap
+
+  [36m[1mScenario:[22m[39m [36m[4mBooking allows consecutive dates[24m[39m [2m# tests/features/booking-calendar.feature:57[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for unit "Ocean Suite" from "2026-06-01 15:00" to "2026-06-07 12:00"
+    [36mWhen[39m I try to create a booking for "2026-06-07 14:00" to "2026-06-14 12:00" in unit "Ocean Suite"
+    [36mThen[39m the booking should be saved successfully
+🏁 Finished scenario: Booking allows consecutive dates
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin checks in a guest[24m[39m [2m# tests/features/booking-calendar.feature:62[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a confirmed booking exists for guest "John Doe" in unit "Ocean Suite"
+    [36mWhen[39m I check in the guest
+    [36mThen[39m the booking status should be "active"
+    [36mAnd[39m the check-in time should be recorded
+🏁 Finished scenario: Admin checks in a guest
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin checks out a guest[24m[39m [2m# tests/features/booking-calendar.feature:68[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m an active booking exists for guest "John Doe" in unit "Ocean Suite"
+    [36mWhen[39m I check out the guest
+    [36mThen[39m the booking status should be "completed"
+    [36mAnd[39m the checkout time should be recorded
+🏁 Finished scenario: Admin checks out a guest
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin cancels a booking[24m[39m [2m# tests/features/booking-calendar.feature:74[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a confirmed booking exists for guest "John Doe" in unit "Ocean Suite"
+    [36mWhen[39m I cancel the booking
+    [36mThen[39m the booking status should be "cancelled"
+    [36mAnd[39m the unit should be available after 2pm on checkout day
+    [31m✖ failed[39m
+      AssertionError [ERR_ASSERTION]: Unit should be available after 2pm
+          + expected - actual
+
+          -false
+          +true
+
+          at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/booking-steps.ts:380:11)
+🏁 Finished scenario: Admin cancels a booking
+❌ Scenario failed: Admin cancels a booking
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views current guests[24m[39m [2m# tests/features/booking-calendar.feature:80[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m the following bookings exist:
+      [90m│[39m [90m[3munit[23m[39m          [90m│[39m [90m[3mguest[23m[39m      [90m│[39m [90m[3mstatus[23m[39m    [90m│[39m [90m[3mcheck_in[23m[39m         [90m│[39m [90m[3mcheck_out[23m[39m        [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mactive[23m[39m    [90m│[39m [90m[3m2026-03-01 15:00[23m[39m [90m│[39m [90m[3m2026-03-07 12:00[23m[39m [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mconfirmed[23m[39m [90m│[39m [90m[3m2026-03-10 15:00[23m[39m [90m│[39m [90m[3m2026-03-15 12:00[23m[39m [90m│[39m
+    [36mWhen[39m I view current guests
+    [36mThen[39m I should see "John Doe" in "Ocean Suite"
+    [36mAnd[39m I should not see "Jane Smith" (booking not yet started)
+    [33m? undefined[39m
+🏁 Finished scenario: Admin views current guests
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin adds notes to a booking[24m[39m [2m# tests/features/booking-calendar.feature:89[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite"
+    [36mWhen[39m I add notes "Guest requested early check-in" to the booking
+    [36mThen[39m the notes should be saved
+    [36mAnd[39m the notes should appear in the booking details
+🏁 Finished scenario: Admin adds notes to a booking
+
+  [36m[1mScenario:[22m[39m [36m[4mBooking generates confirmation number[24m[39m [2m# tests/features/booking-calendar.feature:95[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mWhen[39m I create a booking from "2026-07-01 15:00" to "2026-07-07 12:00" for guest "John Doe" in unit "Ocean Suite"
+    [36mThen[39m the booking should have a unique confirmation number
+    [36mAnd[39m the confirmation number should be retrievable
+🏁 Finished scenario: Booking generates confirmation number
+
+  [36m[1mScenario:[22m[39m [36m[4mDefault checkout time is noon and room available by 2pm[24m[39m [2m# tests/features/booking-calendar.feature:100[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mamenities[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mWiFi[23m[39m      [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mWhen[39m I create a booking from "2026-06-01 15:00" to "2026-06-03" for guest "John Doe" in unit "Ocean Suite"
+    [36mThen[39m the checkout time should default to "12:00"
+    [31m✖ failed[39m
+      AssertionError [ERR_ASSERTION]: Checkout time should default to 12:00
+          + expected - actual
+
+          -false
+          +true
+
+          at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/booking-steps.ts:391:9)
+    [36mAnd[39m the unit should be available from "14:00" on checkout day
+    [36m- skipped[39m
+🏁 Finished scenario: Default checkout time is noon and room available by 2pm
+❌ Scenario failed: Default checkout time is noon and room available by 2pm
+
+[94m[1mFeature:[22m[39m [94m[4mGuest Interaction History[24m[39m [2m# tests/features/guest-interactions.feature:2[22m
+
+  [90mAs an admin[39m
+  [90mI want to record all interactions with guests[39m
+  [90mSo that I have a complete history[39m
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin logs a phone call[24m[39m [2m# tests/features/guest-interactions.feature:20[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" exists
+    [33m? undefined[39m
+    [36mWhen[39m I log an interaction:
+      [90m│[39m [90m[3mfield[23m[39m   [90m│[39m [90m[3mvalue[23m[39m                 [90m│[39m
+      [90m│[39m [90m[3mtype[23m[39m    [90m│[39m [90m[3mphone call[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mdate[23m[39m    [90m│[39m [90m[3m2026-03-01[23m[39m            [90m│[39m
+      [90m│[39m [90m[3msummary[23m[39m [90m│[39m [90m[3mGuest asked for late[23m[39m  [90m│[39m
+      [90m│[39m         [90m│[39m [90m[3mcheckout[23m[39m              [90m│[39m
+      [90m│[39m [90m[3moutcome[23m[39m [90m│[39m [90m[3mApproved 2pm checkout[23m[39m [90m│[39m
+    [36m- skipped[39m
+    [36mThen[39m the interaction should be saved
+    [36m- skipped[39m
+    [36mAnd[39m it should appear in guest's interaction history
+    [36m- skipped[39m
+🏁 Finished scenario: Admin logs a phone call
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin logs an email interaction[24m[39m [2m# tests/features/guest-interactions.feature:32[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" exists
+    [33m? undefined[39m
+    [36mWhen[39m I log an interaction:
+      [90m│[39m [90m[3mfield[23m[39m   [90m│[39m [90m[3mvalue[23m[39m           [90m│[39m
+      [90m│[39m [90m[3mtype[23m[39m    [90m│[39m [90m[3memail[23m[39m           [90m│[39m
+      [90m│[39m [90m[3mdate[23m[39m    [90m│[39m [90m[3m2026-03-05[23m[39m      [90m│[39m
+      [90m│[39m [90m[3msummary[23m[39m [90m│[39m [90m[3mSent booking[23m[39m    [90m│[39m
+      [90m│[39m         [90m│[39m [90m[3mconfirmation[23m[39m    [90m│[39m
+      [90m│[39m [90m[3moutcome[23m[39m [90m│[39m [90m[3mEmail delivered[23m[39m [90m│[39m
+    [36m- skipped[39m
+    [36mThen[39m the interaction should be saved
+    [36m- skipped[39m
+    [36mAnd[39m the interaction type should be "email"
+    [36m- skipped[39m
+🏁 Finished scenario: Admin logs an email interaction
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin logs an in-person interaction[24m[39m [2m# tests/features/guest-interactions.feature:44[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "Jane Smith" exists
+    [33m? undefined[39m
+    [36mWhen[39m I log an interaction:
+      [90m│[39m [90m[3mfield[23m[39m   [90m│[39m [90m[3mvalue[23m[39m             [90m│[39m
+      [90m│[39m [90m[3mtype[23m[39m    [90m│[39m [90m[3min_person[23m[39m         [90m│[39m
+      [90m│[39m [90m[3mdate[23m[39m    [90m│[39m [90m[3m2026-03-10[23m[39m        [90m│[39m
+      [90m│[39m [90m[3msummary[23m[39m [90m│[39m [90m[3mGuest checked in[23m[39m  [90m│[39m
+      [90m│[39m [90m[3mdetails[23m[39m [90m│[39m [90m[3mArrived at 3pm,[23m[39m   [90m│[39m
+      [90m│[39m         [90m│[39m [90m[3mrequested ground[23m[39m  [90m│[39m
+      [90m│[39m         [90m│[39m [90m[3mfloor room[23m[39m        [90m│[39m
+      [90m│[39m [90m[3moutcome[23m[39m [90m│[39m [90m[3mAssigned room 101[23m[39m [90m│[39m
+    [36m- skipped[39m
+    [36mThen[39m the interaction should be saved
+    [36m- skipped[39m
+🏁 Finished scenario: Admin logs an in-person interaction
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin logs a general note[24m[39m [2m# tests/features/guest-interactions.feature:57[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" exists
+    [33m? undefined[39m
+    [36mWhen[39m I log an interaction:
+      [90m│[39m [90m[3mfield[23m[39m   [90m│[39m [90m[3mvalue[23m[39m                  [90m│[39m
+      [90m│[39m [90m[3mtype[23m[39m    [90m│[39m [90m[3mnote[23m[39m                   [90m│[39m
+      [90m│[39m [90m[3mdate[23m[39m    [90m│[39m [90m[3m2026-03-15[23m[39m             [90m│[39m
+      [90m│[39m [90m[3msummary[23m[39m [90m│[39m [90m[3mGuest preference noted[23m[39m [90m│[39m
+      [90m│[39m [90m[3mdetails[23m[39m [90m│[39m [90m[3mPrefers early morning[23m[39m  [90m│[39m
+      [90m│[39m         [90m│[39m [90m[3mcheckout[23m[39m               [90m│[39m
+    [36m- skipped[39m
+    [36mThen[39m the interaction should be saved
+    [36m- skipped[39m
+🏁 Finished scenario: Admin logs a general note
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin logs interaction linked to a booking[24m[39m [2m# tests/features/guest-interactions.feature:68[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite"
+    [36mWhen[39m I log an interaction:
+      [90m│[39m [90m[3mfield[23m[39m   [90m│[39m [90m[3mvalue[23m[39m          [90m│[39m
+      [90m│[39m [90m[3mtype[23m[39m    [90m│[39m [90m[3mphone call[23m[39m     [90m│[39m
+      [90m│[39m [90m[3mdate[23m[39m    [90m│[39m [90m[3m2026-03-01[23m[39m     [90m│[39m
+      [90m│[39m [90m[3msummary[23m[39m [90m│[39m [90m[3mEarly check-in[23m[39m [90m│[39m
+      [90m│[39m         [90m│[39m [90m[3mrequest[23m[39m        [90m│[39m
+      [90m│[39m [90m[3moutcome[23m[39m [90m│[39m [90m[3mApproved[23m[39m       [90m│[39m
+    [36mThen[39m the interaction should be linked to the booking
+    [36mAnd[39m it should appear in the booking's interaction history
+🏁 Finished scenario: Admin logs interaction linked to a booking
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views complete guest history[24m[39m [2m# tests/features/guest-interactions.feature:80[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" has:
+      [90m│[39m [90m[3mrecord_type[23m[39m  [90m│[39m [90m[3mcount[23m[39m [90m│[39m
+      [90m│[39m [90m[3mbookings[23m[39m     [90m│[39m [90m[3m2[23m[39m     [90m│[39m
+      [90m│[39m [90m[3mpayments[23m[39m     [90m│[39m [90m[3m3[23m[39m     [90m│[39m
+      [90m│[39m [90m[3missues[23m[39m       [90m│[39m [90m[3m1[23m[39m     [90m│[39m
+      [90m│[39m [90m[3minteractions[23m[39m [90m│[39m [90m[3m2[23m[39m     [90m│[39m
+    [36mWhen[39m I view the complete guest history
+    [36mThen[39m I should see all bookings chronologically
+    [36mAnd[39m I should see all payments
+    [36mAnd[39m I should see all issues
+    [36mAnd[39m I should see all interactions
+🏁 Finished scenario: Admin views complete guest history
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views guest interaction timeline[24m[39m [2m# tests/features/guest-interactions.feature:93[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" has the following interactions:
+      [90m│[39m [90m[3mtype[23m[39m       [90m│[39m [90m[3mdate[23m[39m       [90m│[39m [90m[3msummary[23m[39m               [90m│[39m
+      [90m│[39m [90m[3mphone call[23m[39m [90m│[39m [90m[3m2026-01-15[23m[39m [90m│[39m [90m[3mBooking inquiry[23m[39m       [90m│[39m
+      [90m│[39m [90m[3memail[23m[39m      [90m│[39m [90m[3m2026-02-01[23m[39m [90m│[39m [90m[3mReservation confirmed[23m[39m [90m│[39m
+      [90m│[39m [90m[3mphone call[23m[39m [90m│[39m [90m[3m2026-03-01[23m[39m [90m│[39m [90m[3mLate checkout request[23m[39m [90m│[39m
+    [36mWhen[39m I view the guest's interaction timeline
+    [36mThen[39m I should see the interactions in chronological order
+    [36mAnd[39m the most recent interaction should be "Late checkout request"
+🏁 Finished scenario: Admin views guest interaction timeline
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin can update an interaction[24m[39m [2m# tests/features/guest-interactions.feature:103[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" has an interaction "Booking inquiry"
+    [36mWhen[39m I update the interaction to add outcome "Guest booked for June"
+    [36mThen[39m the interaction should have outcome "Guest booked for June"
+🏁 Finished scenario: Admin can update an interaction
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin can delete an interaction[24m[39m [2m# tests/features/guest-interactions.feature:108[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" has an interaction "Test note"
+    [36mWhen[39m I delete the interaction
+    [36mThen[39m the interaction should not exist
+🏁 Finished scenario: Admin can delete an interaction
+
+  [36m[1mScenario:[22m[39m [36m[4mInteraction requires summary[24m[39m [2m# tests/features/guest-interactions.feature:113[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" exists
+    [33m? undefined[39m
+    [36mWhen[39m I try to log an interaction without a summary
+    [36m- skipped[39m
+    [36mThen[39m I should see an error "Summary is required"
+    [36m- skipped[39m
+    [36mAnd[39m the interaction should not be saved
+    [33m? undefined[39m
+🏁 Finished scenario: Interaction requires summary
+
+  [36m[1mScenario:[22m[39m [36m[4mInteraction requires date[24m[39m [2m# tests/features/guest-interactions.feature:119[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" exists
+    [33m? undefined[39m
+    [36mWhen[39m I try to log an interaction without a date
+    [36m- skipped[39m
+    [36mThen[39m I should see an error "Date is required"
+    [36m- skipped[39m
+    [36mAnd[39m the interaction should not be saved
+    [33m? undefined[39m
+🏁 Finished scenario: Interaction requires date
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin filters interactions by type[24m[39m [2m# tests/features/guest-interactions.feature:125[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" has multiple interactions of different types
+    [36mWhen[39m I filter interactions by type "phone call"
+    [36mThen[39m I should only see phone call interactions
+    [31m✖ failed[39m
+      AssertionError [ERR_ASSERTION]: Only phone calls should be shown
+          + expected - actual
+
+          -false
+          +true
+
+          at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/interaction-steps.ts:198:9)
+    [36mAnd[39m I should not see email or in-person interactions
+    [36m- skipped[39m
+🏁 Finished scenario: Admin filters interactions by type
+❌ Scenario failed: Admin filters interactions by type
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin searches interactions by keyword[24m[39m [2m# tests/features/guest-interactions.feature:131[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" has multiple interactions
+    [36mWhen[39m I search interactions for "checkout"
+    [36mThen[39m I should see interactions containing "checkout"
+    [31m✖ failed[39m
+      AssertionError [ERR_ASSERTION]: Should see interactions containing checkout
+          + expected - actual
+
+          -false
+          +true
+
+          at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/interaction-steps.ts:210:9)
+    [36mAnd[39m I should not see interactions without that keyword
+    [36m- skipped[39m
+🏁 Finished scenario: Admin searches interactions by keyword
+❌ Scenario failed: Admin searches interactions by keyword
+
+[94m[1mFeature:[22m[39m [94m[4mGuest Information Management[24m[39m [2m# tests/features/guest-management.feature:2[22m
+
+  [90mAs an admin[39m
+  [90mI want to manage guest information[39m
+  [90mSo that I can track visitor details and history[39m
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin creates a new guest[24m[39m [2m# tests/features/guest-management.feature:10[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mWhen[39m I create a guest with:
+      [90m│[39m [90m[3mfield[23m[39m [90m│[39m [90m[3mvalue[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mname[23m[39m  [90m│[39m [90m[3mJohn Doe[23m[39m         [90m│[39m
+      [90m│[39m [90m[3memail[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mphone[23m[39m [90m│[39m [90m[3m+1-555-0123[23m[39m      [90m│[39m
+    [36mThen[39m the guest should be saved in the system
+    [36mAnd[39m the guest should have email "john@example.com"
+🏁 Finished scenario: Admin creates a new guest
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin creates guest with minimal information[24m[39m [2m# tests/features/guest-management.feature:19[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mWhen[39m I create a guest with name "Jane Smith" and email "jane@example.com"
+    [36mThen[39m the guest should be saved in the system
+    [36mAnd[39m the guest should have name "Jane Smith"
+🏁 Finished scenario: Admin creates guest with minimal information
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views guest details with history[24m[39m [2m# tests/features/guest-management.feature:24[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mGiven[39m a guest "John Doe" exists with email "john@example.com"
+    [36mAnd[39m the guest has stayed at the property before
+    [36mWhen[39m I view the guest's profile
+    [36mThen[39m I should see their payment history
+    [36mAnd[39m I should see their previous stay records
+    [36mAnd[39m I should see any notes about the guest
+🏁 Finished scenario: Admin views guest details with history
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin adds a note to guest profile[24m[39m [2m# tests/features/guest-management.feature:32[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mGiven[39m a guest "Jane Smith" exists
+    [36mWhen[39m I add a note "VIP guest - prefers ground floor" to the guest
+    [36mThen[39m the note should be saved
+    [36mAnd[39m the note should appear in the guest's profile
+🏁 Finished scenario: Admin adds a note to guest profile
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin updates guest information[24m[39m [2m# tests/features/guest-management.feature:38[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mGiven[39m a guest "John Doe" exists with email "john@example.com"
+    [36mWhen[39m I update the guest "John Doe" to have phone "+1-555-9999"
+    [36mThen[39m the guest should have phone "+1-555-9999"
+🏁 Finished scenario: Admin updates guest information
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin tracks returning guests[24m[39m [2m# tests/features/guest-management.feature:43[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mGiven[39m guest "Bob Wilson" has stayed 3 times before
+    [36mWhen[39m I view guest "Bob Wilson"
+    [36mThen[39m I should see a "returning guest" indicator
+    [36mAnd[39m I should see their total stay count as 3
+🏁 Finished scenario: Admin tracks returning guests
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin deletes a guest[24m[39m [2m# tests/features/guest-management.feature:49[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mGiven[39m a guest "Test Guest" exists
+    [36mWhen[39m I delete the guest "Test Guest"
+    [36mThen[39m the guest "Test Guest" should not exist in the system
+🏁 Finished scenario: Admin deletes a guest
+
+[94m[1mFeature:[22m[39m [94m[4mGuest Issue Management[24m[39m [2m# tests/features/issue-reporting.feature:2[22m
+
+  [90mAs an admin[39m
+  [90mI want to track issues reported by guests[39m
+  [90mSo that I can resolve them quickly[39m
+
+  [36m[1mScenario:[22m[39m [36m[4mGuest reports an issue[24m[39m [2m# tests/features/issue-reporting.feature:20[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m an active booking exists for guest "Jane Smith" in unit "Ocean Suite"
+    [36mWhen[39m the guest reports an issue:
+      [90m│[39m [90m[3mfield[23m[39m       [90m│[39m [90m[3mvalue[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mtitle[23m[39m       [90m│[39m [90m[3mAC not working[23m[39m   [90m│[39m
+      [90m│[39m [90m[3mdescription[23m[39m [90m│[39m [90m[3mAir conditioning[23m[39m [90m│[39m
+      [90m│[39m             [90m│[39m [90m[3mis blowing warm[23m[39m  [90m│[39m
+      [90m│[39m             [90m│[39m [90m[3mair[23m[39m              [90m│[39m
+      [90m│[39m [90m[3mpriority[23m[39m    [90m│[39m [90m[3mhigh[23m[39m             [90m│[39m
+    [36mThen[39m the issue should be saved with status "open"
+    [36mAnd[39m it should be linked to the booking
+🏁 Finished scenario: Guest reports an issue
+
+  [36m[1mScenario:[22m[39m [36m[4mGuest reports an issue without active booking[24m[39m [2m# tests/features/issue-reporting.feature:32[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" exists
+    [33m? undefined[39m
+    [36mWhen[39m the guest reports an issue:
+      [90m│[39m [90m[3mfield[23m[39m       [90m│[39m [90m[3mvalue[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mtitle[23m[39m       [90m│[39m [90m[3mQuestion about[23m[39m   [90m│[39m
+      [90m│[39m             [90m│[39m [90m[3mparking[23m[39m          [90m│[39m
+      [90m│[39m [90m[3mdescription[23m[39m [90m│[39m [90m[3mWhere do I park?[23m[39m [90m│[39m
+      [90m│[39m [90m[3mpriority[23m[39m    [90m│[39m [90m[3mlow[23m[39m              [90m│[39m
+    [36m- skipped[39m
+    [36mThen[39m the issue should be saved with status "open"
+    [36m- skipped[39m
+    [36mAnd[39m it should be linked to the guest
+    [36m- skipped[39m
+🏁 Finished scenario: Guest reports an issue without active booking
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views all open issues[24m[39m [2m# tests/features/issue-reporting.feature:43[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m the following issues exist:
+      [90m│[39m [90m[3mtitle[23m[39m          [90m│[39m [90m[3mstatus[23m[39m   [90m│[39m [90m[3mpriority[23m[39m [90m│[39m [90m[3mguest[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mAC not working[23m[39m [90m│[39m [90m[3mopen[23m[39m     [90m│[39m [90m[3mhigh[23m[39m     [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi issues[23m[39m    [90m│[39m [90m[3mopen[23m[39m     [90m│[39m [90m[3mmedium[23m[39m   [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m
+      [90m│[39m [90m[3mTowel missing[23m[39m  [90m│[39m [90m[3mresolved[23m[39m [90m│[39m [90m[3mlow[23m[39m      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m
+    [36mWhen[39m I view open issues
+    [36mThen[39m I should see 2 open issues
+    [36mAnd[39m "AC not working" should have priority "high"
+🏁 Finished scenario: Admin views all open issues
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views issues by priority[24m[39m [2m# tests/features/issue-reporting.feature:53[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m the following issues exist:
+      [90m│[39m [90m[3mtitle[23m[39m          [90m│[39m [90m[3mstatus[23m[39m [90m│[39m [90m[3mpriority[23m[39m [90m│[39m
+      [90m│[39m [90m[3mUrgent repair[23m[39m  [90m│[39m [90m[3mopen[23m[39m   [90m│[39m [90m[3murgent[23m[39m   [90m│[39m
+      [90m│[39m [90m[3mAC not working[23m[39m [90m│[39m [90m[3mopen[23m[39m   [90m│[39m [90m[3mhigh[23m[39m     [90m│[39m
+      [90m│[39m [90m[3mWiFi issues[23m[39m    [90m│[39m [90m[3mopen[23m[39m   [90m│[39m [90m[3mmedium[23m[39m   [90m│[39m
+      [90m│[39m [90m[3mExtra towels[23m[39m   [90m│[39m [90m[3mopen[23m[39m   [90m│[39m [90m[3mlow[23m[39m      [90m│[39m
+    [36mWhen[39m I view issues sorted by priority
+    [36mThen[39m I should see "Urgent repair" as the first issue
+    [36mAnd[39m I should see "Extra towels" as the last issue
+🏁 Finished scenario: Admin views issues by priority
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin updates issue priority[24m[39m [2m# tests/features/issue-reporting.feature:64[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m an open issue "WiFi issues" exists for guest "John Doe"
+    [36mWhen[39m I update the issue priority to "high"
+    [36mThen[39m the issue should have priority "high"
+🏁 Finished scenario: Admin updates issue priority
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin updates issue status to in progress[24m[39m [2m# tests/features/issue-reporting.feature:69[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m an open issue "WiFi issues" exists for guest "John Doe"
+    [36mWhen[39m I start working on the issue
+    [36mThen[39m the issue status should be "in_progress"
+🏁 Finished scenario: Admin updates issue status to in progress
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin resolves an issue[24m[39m [2m# tests/features/issue-reporting.feature:74[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m an open issue "AC not working" exists for guest "Jane Smith" in unit "Ocean Suite"
+    [36mWhen[39m I resolve the issue with note "Replaced thermostat"
+    [36mThen[39m the issue status should be "resolved"
+    [36mAnd[39m the resolution note should be saved
+    [36mAnd[39m the resolved date should be recorded
+🏁 Finished scenario: Admin resolves an issue
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin resolves issue with multiple notes[24m[39m [2m# tests/features/issue-reporting.feature:81[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m an open issue "AC not working" exists for guest "Jane Smith"
+    [36mWhen[39m I resolve the issue with:
+      [90m│[39m [90m[3mfield[23m[39m      [90m│[39m [90m[3mvalue[23m[39m               [90m│[39m
+      [90m│[39m [90m[3mnote[23m[39m       [90m│[39m [90m[3mReplaced thermostat[23m[39m [90m│[39m
+      [90m│[39m [90m[3mresolution[23m[39m [90m│[39m [90m[3mGuest confirmed[23m[39m     [90m│[39m
+      [90m│[39m            [90m│[39m [90m[3mAC is working now[23m[39m   [90m│[39m
+    [36mThen[39m the issue status should be "resolved"
+    [36mAnd[39m the resolution should contain "Replaced thermostat"
+    [31m✖ failed[39m
+      AssertionError [ERR_ASSERTION]: Resolution should contain Replaced thermostat
+          at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/issue-steps.ts:200:9)
+🏁 Finished scenario: Admin resolves issue with multiple notes
+❌ Scenario failed: Admin resolves issue with multiple notes
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views issue history for a booking[24m[39m [2m# tests/features/issue-reporting.feature:91[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m an active booking exists for guest "Jane Smith" in unit "Ocean Suite"
+    [36mAnd[39m the following issues exist:
+      [90m│[39m [90m[3mtitle[23m[39m          [90m│[39m [90m[3mstatus[23m[39m   [90m│[39m
+      [90m│[39m [90m[3mTowel missing[23m[39m  [90m│[39m [90m[3mresolved[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi issues[23m[39m    [90m│[39m [90m[3mresolved[23m[39m [90m│[39m
+      [90m│[39m [90m[3mAC not working[23m[39m [90m│[39m [90m[3mopen[23m[39m     [90m│[39m
+    [36mWhen[39m I view issue history for the booking
+    [36mThen[39m I should see 3 issues
+    [36mAnd[39m I should see 2 resolved issues
+    [36mAnd[39m I should see 1 open issue
+🏁 Finished scenario: Admin views issue history for a booking
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views all issues for a guest[24m[39m [2m# tests/features/issue-reporting.feature:103[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "Jane Smith" has multiple bookings
+    [36mAnd[39m the following issues exist:
+      [90m│[39m [90m[3mtitle[23m[39m          [90m│[39m [90m[3mstatus[23m[39m   [90m│[39m [90m[3mguest[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mMinor leak[23m[39m     [90m│[39m [90m[3mresolved[23m[39m [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m
+      [90m│[39m [90m[3mAC not working[23m[39m [90m│[39m [90m[3mopen[23m[39m     [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m
+    [36mWhen[39m I view all issues for guest "Jane Smith"
+    [36mThen[39m I should see 2 issues
+🏁 Finished scenario: Admin views all issues for a guest
+
+  [36m[1mScenario:[22m[39m [36m[4mIssue shows reported date[24m[39m [2m# tests/features/issue-reporting.feature:112[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m an active booking exists for guest "Jane Smith" in unit "Ocean Suite"
+    [36mWhen[39m the guest reports an issue "WiFi not working"
+    [36mThen[39m the issue should have a reported date
+    [36mAnd[39m the reported date should be today
+🏁 Finished scenario: Issue shows reported date
+
+  [36m[1mScenario:[22m[39m [36m[4mIssue is linked to correct booking[24m[39m [2m# tests/features/issue-reporting.feature:118[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m multiple bookings exist for guest "Jane Smith"
+    [36mAnd[39m an active booking from "2026-03-01" to "2026-03-07" exists in unit "Ocean Suite"
+    [36mWhen[39m the guest reports an issue during their stay
+    [33m? undefined[39m
+    [36mThen[39m the issue should be linked to the current booking
+    [36m- skipped[39m
+🏁 Finished scenario: Issue is linked to correct booking
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin can add notes to an issue[24m[39m [2m# tests/features/issue-reporting.feature:124[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m       [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m   [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+      [90m│[39m [90m[3mJane Smith[23m[39m [90m│[39m [90m[3mjane@example.com[23m[39m [90m│[39m
+    [36mGiven[39m an open issue "WiFi issues" exists for guest "John Doe"
+    [36mWhen[39m I add a note "Called ISP, outage in area" to the issue
+    [36mThen[39m the note should be saved
+    [36mAnd[39m the note should appear in the issue details
+🏁 Finished scenario: Admin can add notes to an issue
+
+[94m[1mFeature:[22m[39m [94m[4mStripe Payment Integration[24m[39m [2m# tests/features/payment-processing.feature:2[22m
+
+  [90mAs an admin[39m
+  [90mI want to process payments through Stripe[39m
+  [90mSo that I can collect payment for bookings[39m
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin records a payment[24m[39m [2m# tests/features/payment-processing.feature:19[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m     [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 500
+    [36mWhen[39m I record a payment of $500 for the booking
+    [36mThen[39m the payment should be saved with status "completed"
+    [36mAnd[39m the booking should show as paid
+🏁 Finished scenario: Admin records a payment
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin records partial payment[24m[39m [2m# tests/features/payment-processing.feature:25[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m     [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 1000
+    [36mWhen[39m I record a payment of $500 for the booking
+    [36mThen[39m the payment should be saved with status "completed"
+    [36mAnd[39m the booking should show balance due of $500
+🏁 Finished scenario: Admin records partial payment
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin records multiple partial payments[24m[39m [2m# tests/features/payment-processing.feature:31[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m     [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 1000
+    [36mWhen[39m I record a payment of $300 for the booking
+    [36mAnd[39m I record a payment of $300 for the booking
+    [36mThen[39m the booking should show balance due of $400
+    [36mAnd[39m there should be 2 payment records
+    [31m✖ failed[39m
+      AssertionError [ERR_ASSERTION]: Expected 2 payments, found 1
+          + expected - actual
+
+          -false
+          +true
+
+          at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/payment-steps.ts:168:9)
+🏁 Finished scenario: Admin records multiple partial payments
+❌ Scenario failed: Admin records multiple partial payments
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin records payment in full[24m[39m [2m# tests/features/payment-processing.feature:38[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m     [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 750
+    [36mWhen[39m I record a payment of $750 for the booking
+    [36mThen[39m the payment status should be "completed"
+    [36mAnd[39m the booking should show as fully paid
+    [33m? undefined[39m
+🏁 Finished scenario: Admin records payment in full
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views payment history for a guest[24m[39m [2m# tests/features/payment-processing.feature:44[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m     [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+    [36mGiven[39m guest "John Doe" has the following payments:
+      [90m│[39m [90m[3mamount[23m[39m [90m│[39m [90m[3mstatus[23m[39m    [90m│[39m [90m[3mdate[23m[39m       [90m│[39m
+      [90m│[39m [90m[3m500[23m[39m    [90m│[39m [90m[3mcompleted[23m[39m [90m│[39m [90m[3m2026-01-15[23m[39m [90m│[39m
+      [90m│[39m [90m[3m250[23m[39m    [90m│[39m [90m[3mcompleted[23m[39m [90m│[39m [90m[3m2026-02-20[23m[39m [90m│[39m
+    [36mWhen[39m I view payment history for guest "John Doe"
+    [36mThen[39m I should see total paid as $750
+    [36mAnd[39m I should see 2 payment records
+    [33m? undefined[39m
+    [36mAnd[39m I should see the dates of each payment
+    [36m- skipped[39m
+🏁 Finished scenario: Admin views payment history for a guest
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin views payment history for a booking[24m[39m [2m# tests/features/payment-processing.feature:54[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m     [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 1000
+    [36mAnd[39m the following payments exist for the booking:
+      [90m│[39m [90m[3mamount[23m[39m [90m│[39m [90m[3mstatus[23m[39m    [90m│[39m
+      [90m│[39m [90m[3m400[23m[39m    [90m│[39m [90m[3mcompleted[23m[39m [90m│[39m
+      [90m│[39m [90m[3m300[23m[39m    [90m│[39m [90m[3mcompleted[23m[39m [90m│[39m
+    [36mWhen[39m I view payment history for the booking
+    [36mThen[39m I should see total paid as $700
+    [36mAnd[39m I should see balance due as $300
+🏁 Finished scenario: Admin views payment history for a booking
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin records failed payment[24m[39m [2m# tests/features/payment-processing.feature:64[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m     [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 500
+    [36mWhen[39m I record a payment attempt of $500 that fails
+    [36mThen[39m the payment should be saved with status "failed"
+    [36mAnd[39m the booking should not show as paid
+    [33m? undefined[39m
+🏁 Finished scenario: Admin records failed payment
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin processes refund[24m[39m [2m# tests/features/payment-processing.feature:70[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m     [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 500
+    [36mAnd[39m a completed payment of $500 exists for the booking
+    [33m? undefined[39m
+    [36mWhen[39m I process a refund of $500 for the booking
+    [36m- skipped[39m
+    [36mThen[39m the payment should have status "refunded"
+    [36m- skipped[39m
+    [36mAnd[39m the booking should show as refunded
+    [36m- skipped[39m
+🏁 Finished scenario: Admin processes refund
+
+  [36m[1mScenario:[22m[39m [36m[4mPayment generates confirmation number[24m[39m [2m# tests/features/payment-processing.feature:77[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m     [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 500
+    [36mWhen[39m I record a payment of $500 for the booking
+    [36mThen[39m the payment should have a unique confirmation number
+    [36mAnd[39m the payment should have a stripe payment ID
+🏁 Finished scenario: Payment generates confirmation number
+
+  [36m[1mScenario:[22m[39m [36m[4mPayment is linked to guest and booking[24m[39m [2m# tests/features/payment-processing.feature:83[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m     [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 500
+    [36mWhen[39m I record a payment of $500 for the booking
+    [36mThen[39m the payment should be linked to the guest "John Doe"
+    [36mAnd[39m the payment should be linked to the booking
+🏁 Finished scenario: Payment is linked to guest and booking
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin cannot overpay a booking[24m[39m [2m# tests/features/payment-processing.feature:89[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mAnd[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+    [36mAnd[39m the following units exist:
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m [90m│[39m [90m[3m4[23m[39m        [90m│[39m
+    [36mAnd[39m the following guests exist:
+      [90m│[39m [90m[3mname[23m[39m     [90m│[39m [90m[3memail[23m[39m            [90m│[39m
+      [90m│[39m [90m[3mJohn Doe[23m[39m [90m│[39m [90m[3mjohn@example.com[23m[39m [90m│[39m
+    [36mGiven[39m a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 500
+    [36mWhen[39m I try to record a payment of $600 for the booking
+    [31m✖ failed[39m
+      Error: Payment amount exceeds booking total
+          at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/payment-steps.ts:125:11)
+    [36mThen[39m I should see an error "Payment amount exceeds booking total"
+    [36m- skipped[39m
+    [36mAnd[39m the payment should not be saved
+    [36m- skipped[39m
+🏁 Finished scenario: Admin cannot overpay a booking
+❌ Scenario failed: Admin cannot overpay a booking
+
+[94m[1mFeature:[22m[39m [94m[4mProperty Unit Management[24m[39m [2m# tests/features/unit-management.feature:2[22m
+
+  [90mAs an admin[39m
+  [90mI want to manage rental units[39m
+  [90mSo that I can organize my properties[39m
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin creates a new unit[24m[39m [2m# tests/features/unit-management.feature:10[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mWhen[39m I create a unit with name "Ocean Suite" and capacity 4
+    [36mThen[39m the unit should be saved in the system
+    [36mAnd[39m the unit should appear in the unit list
+🏁 Finished scenario: Admin creates a new unit
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin creates a unit with description[24m[39m [2m# tests/features/unit-management.feature:15[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mWhen[39m I create a unit with:
+      [90m│[39m [90m[3mfield[23m[39m       [90m│[39m [90m[3mvalue[23m[39m                                           [90m│[39m
+      [90m│[39m [90m[3mname[23m[39m        [90m│[39m [90m[3mMountain View[23m[39m                                   [90m│[39m
+      [90m│[39m [90m[3mcapacity[23m[39m    [90m│[39m [90m[3m6[23m[39m                                               [90m│[39m
+      [90m│[39m [90m[3mdescription[23m[39m [90m│[39m [90m[3mBeautiful mountain retreat with panoramic views[23m[39m [90m│[39m
+    [36mThen[39m the unit should be saved in the system
+    [36mAnd[39m the unit should have description "Beautiful mountain retreat with panoramic views"
+🏁 Finished scenario: Admin creates a unit with description
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin creates multiple units[24m[39m [2m# tests/features/unit-management.feature:24[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mWhen[39m I create the following units:
+      [90m│[39m [90m[3mname[23m[39m          [90m│[39m [90m[3mcapacity[23m[39m [90m│[39m [90m[3mdescription[23m[39m           [90m│[39m
+      [90m│[39m [90m[3mOcean Suite[23m[39m   [90m│[39m [90m[3m4[23m[39m        [90m│[39m [90m[3mBeachfront with ocean[23m[39m [90m│[39m
+      [90m│[39m [90m[3mMountain View[23m[39m [90m│[39m [90m[3m6[23m[39m        [90m│[39m [90m[3mMountain retreat[23m[39m      [90m│[39m
+      [90m│[39m [90m[3mGarden Room[23m[39m   [90m│[39m [90m[3m2[23m[39m        [90m│[39m [90m[3mCozy garden-facing[23m[39m    [90m│[39m
+    [36mThen[39m all 3 units should exist in the system
+🏁 Finished scenario: Admin creates multiple units
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin assigns amenities to a unit[24m[39m [2m# tests/features/unit-management.feature:32[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mGiven[39m the following amenities exist:
+      [90m│[39m [90m[3mname[23m[39m [90m│[39m
+      [90m│[39m [90m[3mWiFi[23m[39m [90m│[39m
+      [90m│[39m [90m[3mPool[23m[39m [90m│[39m
+      [90m│[39m [90m[3mAC[23m[39m   [90m│[39m
+    [36mWhen[39m I create a unit "Ocean Suite" with amenities "WiFi", "Pool", and "AC"
+    [36mThen[39m the unit should have 3 amenities
+🏁 Finished scenario: Admin assigns amenities to a unit
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin updates a unit[24m[39m [2m# tests/features/unit-management.feature:41[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mGiven[39m a unit "Garden Room" exists with capacity 2
+    [36mWhen[39m I update the unit "Garden Room" to have capacity 4
+    [36mThen[39m the unit "Garden Room" should have capacity 4
+🏁 Finished scenario: Admin updates a unit
+
+  [36m[1mScenario:[22m[39m [36m[4mAdmin deletes a unit[24m[39m [2m# tests/features/unit-management.feature:46[22m
+📋 Starting scenario...
+    [36mGiven[39m I am authenticated as an admin
+    [36mGiven[39m a unit "Old Unit" exists
+    [36mWhen[39m I delete the unit "Old Unit"
+    [36mThen[39m the unit "Old Unit" should not exist in the system
+🏁 Finished scenario: Admin deletes a unit
+
+✅ Test suite completed
+Failures:
+
+1) Scenario: Admin cancels a booking # [90mtests/features/booking-calendar.feature:74[39m
+   [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+   [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+   [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+       [32m| name |[39m
+       [32m| WiFi |[39m
+   [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+       [32m| name          | capacity | amenities |[39m
+       [32m| Ocean Suite   | 4        | WiFi      |[39m
+       [32m| Mountain View | 6        | WiFi      |[39m
+   [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+       [32m| name       | email            |[39m
+       [32m| John Doe   | john@example.com |[39m
+       [32m| Jane Smith | jane@example.com |[39m
+   [32m✔ Given a confirmed booking exists for guest "John Doe" in unit "Ocean Suite"[39m # [90mtests/steps/booking-steps.ts:77[39m
+   [32m✔ When I cancel the booking[39m # [90mtests/steps/booking-steps.ts:233[39m
+   [32m✔ Then the booking status should be "cancelled"[39m # [90mtests/steps/booking-steps.ts:279[39m
+   [31m✖ And the unit should be available after 2pm on checkout day[39m # [90mtests/steps/booking-steps.ts:374[39m
+       [31mAssertionError [ERR_ASSERTION]: Unit should be available after 2pm[39m
+       [31m    + expected - actual[39m
+       [31m[39m
+       [31m    -false[39m
+       [31m    +true[39m
+       [31m[39m
+       [31m    at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/booking-steps.ts:380:11)[39m
+   [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+2) Scenario: Admin views current guests # [90mtests/features/booking-calendar.feature:80[39m
+   [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+   [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+   [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+       [32m| name |[39m
+       [32m| WiFi |[39m
+   [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+       [32m| name          | capacity | amenities |[39m
+       [32m| Ocean Suite   | 4        | WiFi      |[39m
+       [32m| Mountain View | 6        | WiFi      |[39m
+   [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+       [32m| name       | email            |[39m
+       [32m| John Doe   | john@example.com |[39m
+       [32m| Jane Smith | jane@example.com |[39m
+   [32m✔ Given the following bookings exist:[39m # [90mtests/steps/booking-steps.ts:56[39m
+       [32m| unit          | guest      | status    | check_in         | check_out        |[39m
+       [32m| Ocean Suite   | John Doe   | active    | 2026-03-01 15:00 | 2026-03-07 12:00 |[39m
+       [32m| Mountain View | Jane Smith | confirmed | 2026-03-10 15:00 | 2026-03-15 12:00 |[39m
+   [32m✔ When I view current guests[39m # [90mtests/steps/booking-steps.ts:249[39m
+   [32m✔ Then I should see "John Doe" in "Ocean Suite"[39m # [90mtests/steps/booking-steps.ts:296[39m
+   [33m? And I should not see "Jane Smith" (booking not yet started)[39m
+       [33mUndefined. Implement with the following snippet:[39m
+       [33m[39m
+       [33m  Then('I should not see {string} \\(booking not yet started)', function (string) {[39m
+       [33m    // Write code here that turns the phrase above into concrete actions[39m
+       [33m    return 'pending';[39m
+       [33m  });[39m
+       [33m[39m
+   [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+3) Scenario: Default checkout time is noon and room available by 2pm # [90mtests/features/booking-calendar.feature:100[39m
+   [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+   [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+   [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+       [32m| name |[39m
+       [32m| WiFi |[39m
+   [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+       [32m| name          | capacity | amenities |[39m
+       [32m| Ocean Suite   | 4        | WiFi      |[39m
+       [32m| Mountain View | 6        | WiFi      |[39m
+   [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+       [32m| name       | email            |[39m
+       [32m| John Doe   | john@example.com |[39m
+       [32m| Jane Smith | jane@example.com |[39m
+   [32m✔ When I create a booking from "2026-06-01 15:00" to "2026-06-03" for guest "John Doe" in unit "Ocean Suite"[39m # [90mtests/steps/booking-steps.ts:155[39m
+   [31m✖ Then the checkout time should default to "12:00"[39m # [90mtests/steps/booking-steps.ts:387[39m
+       [31mAssertionError [ERR_ASSERTION]: Checkout time should default to 12:00[39m
+       [31m    + expected - actual[39m
+       [31m[39m
+       [31m    -false[39m
+       [31m    +true[39m
+       [31m[39m
+       [31m    at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/booking-steps.ts:391:9)[39m
+   [36m- And the unit should be available from "14:00" on checkout day[39m # [90mtests/steps/booking-steps.ts:394[39m
+   [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+4) Scenario: Admin logs a phone call # [90mtests/features/guest-interactions.feature:20[39m
+   [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+   [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+   [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+       [32m| name |[39m
+       [32m| WiFi |[39m
+   [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+       [32m| name        | capacity |[39m
+       [32m| Ocean Suite | 4        |[39m
+   [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+       [32m| name       | email            |[39m
+       [32m| John Doe   | john@example.com |[39m
+       [32m| Jane Smith | jane@example.com |[39m
+   [33m? Given guest "John Doe" exists[39m
+       [33mUndefined. Implement with the following snippet:[39m
+       [33m[39m
+       [33m  Given('guest {string} exists', function (string) {[39m
+       [33m    // Write code here that turns the phrase above into concrete actions[39m
+       [33m    return 'pending';[39m
+       [33m  });[39m
+       [33m[39m
+   [36m- When I log an interaction:[39m # [90mtests/steps/interaction-steps.ts:69[39m
+       [36m| field   | value                 |[39m
+       [36m| type    | phone call            |[39m
+       [36m| date    | 2026-03-01            |[39m
+       [36m| summary | Guest asked for late  |[39m
+       [36m|         | checkout              |[39m
+       [36m| outcome | Approved 2pm checkout |[39m
+   [36m- Then the interaction should be saved[39m # [90mtests/steps/interaction-steps.ts:130[39m
+   [36m- And it should appear in guest's interaction history[39m # [90mtests/steps/interaction-steps.ts:135[39m
+   [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+5) Scenario: Admin logs an email interaction # [90mtests/features/guest-interactions.feature:32[39m
+   [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+   [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+   [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+       [32m| name |[39m
+       [32m| WiFi |[39m
+   [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+       [32m| name        | capacity |[39m
+       [32m| Ocean Suite | 4        |[39m
+   [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+       [32m| name       | email            |[39m
+       [32m| John Doe   | john@example.com |[39m
+       [32m| Jane Smith | jane@example.com |[39m
+   [33m? Given guest "John Doe" exists[39m
+       [33mUndefined. Implement with the following snippet:[39m
+       [33m[39m
+       [33m  Given('guest {string} exists', function (string) {[39m
+       [33m    // Write code here that turns the phrase above into concrete actions[39m
+       [33m    return 'pending';[39m
+       [33m  });[39m
+       [33m[39m
+   [36m- When I log an interaction:[39m # [90mtests/steps/interaction-steps.ts:69[39m
+       [36m| field   | value           |[39m
+       [36m| type    | email           |[39m
+       [36m| date    | 2026-03-05      |[39m
+       [36m| summary | Sent booking    |[39m
+       [36m|         | confirmation    |[39m
+       [36m| outcome | Email delivered |[39m
+   [36m- Then the interaction should be saved[39m # [90mtests/steps/interaction-steps.ts:130[39m
+   [36m- And the interaction type should be "email"[39m # [90mtests/steps/interaction-steps.ts:140[39m
+   [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+6) Scenario: Admin logs an in-person interaction # [90mtests/features/guest-interactions.feature:44[39m
+   [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+   [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+   [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+       [32m| name |[39m
+       [32m| WiFi |[39m
+   [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+       [32m| name        | capacity |[39m
+       [32m| Ocean Suite | 4        |[39m
+   [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+       [32m| name       | email            |[39m
+       [32m| John Doe   | john@example.com |[39m
+       [32m| Jane Smith | jane@example.com |[39m
+   [33m? Given guest "Jane Smith" exists[39m
+       [33mUndefined. Implement with the following snippet:[39m
+       [33m[39m
+       [33m  Given('guest {string} exists', function (string) {[39m
+       [33m    // Write code here that turns the phrase above into concrete actions[39m
+       [33m    return 'pending';[39m
+       [33m  });[39m
+       [33m[39m
+   [36m- When I log an interaction:[39m # [90mtests/steps/interaction-steps.ts:69[39m
+       [36m| field   | value             |[39m
+       [36m| type    | in_person         |[39m
+       [36m| date    | 2026-03-10        |[39m
+       [36m| summary | Guest checked in  |[39m
+       [36m| details | Arrived at 3pm,   |[39m
+       [36m|         | requested ground  |[39m
+       [36m|         | floor room        |[39m
+       [36m| outcome | Assigned room 101 |[39m
+   [36m- Then the interaction should be saved[39m # [90mtests/steps/interaction-steps.ts:130[39m
+   [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+7) Scenario: Admin logs a general note # [90mtests/features/guest-interactions.feature:57[39m
+   [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+   [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+   [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+       [32m| name |[39m
+       [32m| WiFi |[39m
+   [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+       [32m| name        | capacity |[39m
+       [32m| Ocean Suite | 4        |[39m
+   [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+       [32m| name       | email            |[39m
+       [32m| John Doe   | john@example.com |[39m
+       [32m| Jane Smith | jane@example.com |[39m
+   [33m? Given guest "John Doe" exists[39m
+       [33mUndefined. Implement with the following snippet:[39m
+       [33m[39m
+       [33m  Given('guest {string} exists', function (string) {[39m
+       [33m    // Write code here that turns the phrase above into concrete actions[39m
+       [33m    return 'pending';[39m
+       [33m  });[39m
+       [33m[39m
+   [36m- When I log an interaction:[39m # [90mtests/steps/interaction-steps.ts:69[39m
+       [36m| field   | value                  |[39m
+       [36m| type    | note                   |[39m
+       [36m| date    | 2026-03-15             |[39m
+       [36m| summary | Guest preference noted |[39m
+       [36m| details | Prefers early morning  |[39m
+       [36m|         | checkout               |[39m
+   [36m- Then the interaction should be saved[39m # [90mtests/steps/interaction-steps.ts:130[39m
+   [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+8) Scenario: Interaction requires summary # [90mtests/features/guest-interactions.feature:113[39m
+   [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+   [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+   [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+       [32m| name |[39m
+       [32m| WiFi |[39m
+   [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+       [32m| name        | capacity |[39m
+       [32m| Ocean Suite | 4        |[39m
+   [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+       [32m| name       | email            |[39m
+       [32m| John Doe   | john@example.com |[39m
+       [32m| Jane Smith | jane@example.com |[39m
+   [33m? Given guest "John Doe" exists[39m
+       [33mUndefined. Implement with the following snippet:[39m
+       [33m[39m
+       [33m  Given('guest {string} exists', function (string) {[39m
+       [33m    // Write code here that turns the phrase above into concrete actions[39m
+       [33m    return 'pending';[39m
+       [33m  });[39m
+       [33m[39m
+   [36m- When I try to log an interaction without a summary[39m # [90mtests/steps/interaction-steps.ts:102[39m
+   [36m- Then I should see an error "Summary is required"[39m # [90mtests/steps/interaction-steps.ts:191[39m
+   [33m? And the interaction should not be saved[39m
+       [33mUndefined. Implement with the following snippet:[39m
+       [33m[39m
+       [33m  Then('the interaction should not be saved', function () {[39m
+       [33m    // Write code here that turns the phrase above into concrete actions[39m
+       [33m    return 'pending';[39m
+       [33m  });[39m
+       [33m[39m
+   [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+9) Scenario: Interaction requires date # [90mtests/features/guest-interactions.feature:119[39m
+   [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+   [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+   [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+       [32m| name |[39m
+       [32m| WiFi |[39m
+   [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+       [32m| name        | capacity |[39m
+       [32m| Ocean Suite | 4        |[39m
+   [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+       [32m| name       | email            |[39m
+       [32m| John Doe   | john@example.com |[39m
+       [32m| Jane Smith | jane@example.com |[39m
+   [33m? Given guest "John Doe" exists[39m
+       [33mUndefined. Implement with the following snippet:[39m
+       [33m[39m
+       [33m  Given('guest {string} exists', function (string) {[39m
+       [33m    // Write code here that turns the phrase above into concrete actions[39m
+       [33m    return 'pending';[39m
+       [33m  });[39m
+       [33m[39m
+   [36m- When I try to log an interaction without a date[39m # [90mtests/steps/interaction-steps.ts:107[39m
+   [36m- Then I should see an error "Date is required"[39m # [90mtests/steps/interaction-steps.ts:191[39m
+   [33m? And the interaction should not be saved[39m
+       [33mUndefined. Implement with the following snippet:[39m
+       [33m[39m
+       [33m  Then('the interaction should not be saved', function () {[39m
+       [33m    // Write code here that turns the phrase above into concrete actions[39m
+       [33m    return 'pending';[39m
+       [33m  });[39m
+       [33m[39m
+   [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+10) Scenario: Admin filters interactions by type # [90mtests/features/guest-interactions.feature:125[39m
+    [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+    [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+    [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+        [32m| name |[39m
+        [32m| WiFi |[39m
+    [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+        [32m| name        | capacity |[39m
+        [32m| Ocean Suite | 4        |[39m
+    [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+        [32m| name       | email            |[39m
+        [32m| John Doe   | john@example.com |[39m
+        [32m| Jane Smith | jane@example.com |[39m
+    [32m✔ Given guest "John Doe" has multiple interactions of different types[39m # [90mtests/steps/interaction-steps.ts:36[39m
+    [32m✔ When I filter interactions by type "phone call"[39m # [90mtests/steps/interaction-steps.ts:112[39m
+    [31m✖ Then I should only see phone call interactions[39m # [90mtests/steps/interaction-steps.ts:195[39m
+        [31mAssertionError [ERR_ASSERTION]: Only phone calls should be shown[39m
+        [31m    + expected - actual[39m
+        [31m[39m
+        [31m    -false[39m
+        [31m    +true[39m
+        [31m[39m
+        [31m    at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/interaction-steps.ts:198:9)[39m
+    [36m- And I should not see email or in-person interactions[39m # [90mtests/steps/interaction-steps.ts:201[39m
+    [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+11) Scenario: Admin searches interactions by keyword # [90mtests/features/guest-interactions.feature:131[39m
+    [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+    [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+    [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+        [32m| name |[39m
+        [32m| WiFi |[39m
+    [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+        [32m| name        | capacity |[39m
+        [32m| Ocean Suite | 4        |[39m
+    [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+        [32m| name       | email            |[39m
+        [32m| John Doe   | john@example.com |[39m
+        [32m| Jane Smith | jane@example.com |[39m
+    [32m✔ Given guest "John Doe" has multiple interactions[39m # [90mtests/steps/interaction-steps.ts:52[39m
+    [32m✔ When I search interactions for "checkout"[39m # [90mtests/steps/interaction-steps.ts:116[39m
+    [31m✖ Then I should see interactions containing "checkout"[39m # [90mtests/steps/interaction-steps.ts:207[39m
+        [31mAssertionError [ERR_ASSERTION]: Should see interactions containing checkout[39m
+        [31m    + expected - actual[39m
+        [31m[39m
+        [31m    -false[39m
+        [31m    +true[39m
+        [31m[39m
+        [31m    at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/interaction-steps.ts:210:9)[39m
+    [36m- And I should not see interactions without that keyword[39m # [90mtests/steps/interaction-steps.ts:213[39m
+    [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+12) Scenario: Guest reports an issue without active booking # [90mtests/features/issue-reporting.feature:32[39m
+    [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+    [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+    [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+        [32m| name |[39m
+        [32m| WiFi |[39m
+    [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+        [32m| name        | capacity |[39m
+        [32m| Ocean Suite | 4        |[39m
+    [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+        [32m| name       | email            |[39m
+        [32m| John Doe   | john@example.com |[39m
+        [32m| Jane Smith | jane@example.com |[39m
+    [33m? Given guest "John Doe" exists[39m
+        [33mUndefined. Implement with the following snippet:[39m
+        [33m[39m
+        [33m  Given('guest {string} exists', function (string) {[39m
+        [33m    // Write code here that turns the phrase above into concrete actions[39m
+        [33m    return 'pending';[39m
+        [33m  });[39m
+        [33m[39m
+    [36m- When the guest reports an issue:[39m # [90mtests/steps/issue-steps.ts:59[39m
+        [36m| field       | value            |[39m
+        [36m| title       | Question about   |[39m
+        [36m|             | parking          |[39m
+        [36m| description | Where do I park? |[39m
+        [36m| priority    | low              |[39m
+    [36m- Then the issue should be saved with status "open"[39m # [90mtests/steps/issue-steps.ts:150[39m
+    [36m- And it should be linked to the guest[39m # [90mtests/steps/issue-steps.ts:162[39m
+    [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+13) Scenario: Admin resolves issue with multiple notes # [90mtests/features/issue-reporting.feature:81[39m
+    [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+    [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+    [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+        [32m| name |[39m
+        [32m| WiFi |[39m
+    [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+        [32m| name        | capacity |[39m
+        [32m| Ocean Suite | 4        |[39m
+    [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+        [32m| name       | email            |[39m
+        [32m| John Doe   | john@example.com |[39m
+        [32m| Jane Smith | jane@example.com |[39m
+    [32m✔ Given an open issue "AC not working" exists for guest "Jane Smith"[39m # [90mtests/steps/issue-steps.ts:7[39m
+    [32m✔ When I resolve the issue with:[39m # [90mtests/steps/issue-steps.ts:114[39m
+        [32m| field      | value               |[39m
+        [32m| note       | Replaced thermostat |[39m
+        [32m| resolution | Guest confirmed     |[39m
+        [32m|            | AC is working now   |[39m
+    [32m✔ Then the issue status should be "resolved"[39m # [90mtests/steps/issue-steps.ts:184[39m
+    [31m✖ And the resolution should contain "Replaced thermostat"[39m # [90mtests/steps/issue-steps.ts:198[39m
+        [31mAssertionError [ERR_ASSERTION]: Resolution should contain Replaced thermostat[39m
+        [31m    at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/issue-steps.ts:200:9)[39m
+    [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+14) Scenario: Issue is linked to correct booking # [90mtests/features/issue-reporting.feature:118[39m
+    [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+    [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+    [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+        [32m| name |[39m
+        [32m| WiFi |[39m
+    [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+        [32m| name        | capacity |[39m
+        [32m| Ocean Suite | 4        |[39m
+    [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+        [32m| name       | email            |[39m
+        [32m| John Doe   | john@example.com |[39m
+        [32m| Jane Smith | jane@example.com |[39m
+    [32m✔ Given multiple bookings exist for guest "Jane Smith"[39m # [90mtests/steps/booking-steps.ts:132[39m
+    [32m✔ And an active booking from "2026-03-01" to "2026-03-07" exists in unit "Ocean Suite"[39m # [90mtests/steps/booking-steps.ts:136[39m
+    [33m? When the guest reports an issue during their stay[39m
+        [33mUndefined. Implement with the following snippet:[39m
+        [33m[39m
+        [33m  When('the guest reports an issue during their stay', function () {[39m
+        [33m    // Write code here that turns the phrase above into concrete actions[39m
+        [33m    return 'pending';[39m
+        [33m  });[39m
+        [33m[39m
+    [36m- Then the issue should be linked to the current booking[39m # [90mtests/steps/issue-steps.ts:226[39m
+    [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+15) Scenario: Admin records multiple partial payments # [90mtests/features/payment-processing.feature:31[39m
+    [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+    [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+    [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+        [32m| name |[39m
+        [32m| WiFi |[39m
+    [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+        [32m| name        | capacity |[39m
+        [32m| Ocean Suite | 4        |[39m
+    [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+        [32m| name     | email            |[39m
+        [32m| John Doe | john@example.com |[39m
+    [32m✔ Given a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 1000[39m # [90mtests/steps/booking-steps.ts:113[39m
+    [32m✔ When I record a payment of $300 for the booking[39m # [90mtests/steps/payment-steps.ts:70[39m
+    [32m✔ And I record a payment of $300 for the booking[39m # [90mtests/steps/payment-steps.ts:70[39m
+    [32m✔ Then the booking should show balance due of $400[39m # [90mtests/steps/payment-steps.ts:162[39m
+    [31m✖ And there should be 2 payment records[39m # [90mtests/steps/payment-steps.ts:166[39m
+        [31mAssertionError [ERR_ASSERTION]: Expected 2 payments, found 1[39m
+        [31m    + expected - actual[39m
+        [31m[39m
+        [31m    -false[39m
+        [31m    +true[39m
+        [31m[39m
+        [31m    at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/payment-steps.ts:168:9)[39m
+    [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+16) Scenario: Admin records payment in full # [90mtests/features/payment-processing.feature:38[39m
+    [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+    [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+    [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+        [32m| name |[39m
+        [32m| WiFi |[39m
+    [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+        [32m| name        | capacity |[39m
+        [32m| Ocean Suite | 4        |[39m
+    [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+        [32m| name     | email            |[39m
+        [32m| John Doe | john@example.com |[39m
+    [32m✔ Given a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 750[39m # [90mtests/steps/booking-steps.ts:113[39m
+    [32m✔ When I record a payment of $750 for the booking[39m # [90mtests/steps/payment-steps.ts:70[39m
+    [32m✔ Then the payment status should be "completed"[39m # [90mtests/steps/payment-steps.ts:183[39m
+    [33m? And the booking should show as fully paid[39m
+        [33mUndefined. Implement with the following snippet:[39m
+        [33m[39m
+        [33m  Then('the booking should show as fully paid', function () {[39m
+        [33m    // Write code here that turns the phrase above into concrete actions[39m
+        [33m    return 'pending';[39m
+        [33m  });[39m
+        [33m[39m
+    [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+17) Scenario: Admin views payment history for a guest # [90mtests/features/payment-processing.feature:44[39m
+    [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+    [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+    [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+        [32m| name |[39m
+        [32m| WiFi |[39m
+    [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+        [32m| name        | capacity |[39m
+        [32m| Ocean Suite | 4        |[39m
+    [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+        [32m| name     | email            |[39m
+        [32m| John Doe | john@example.com |[39m
+    [32m✔ Given guest "John Doe" has the following payments:[39m # [90mtests/steps/payment-steps.ts:26[39m
+        [32m| amount | status    | date       |[39m
+        [32m| 500    | completed | 2026-01-15 |[39m
+        [32m| 250    | completed | 2026-02-20 |[39m
+    [32m✔ When I view payment history for guest "John Doe"[39m # [90mtests/steps/payment-steps.ts:141[39m
+    [32m✔ Then I should see total paid as $750[39m # [90mtests/steps/payment-steps.ts:171[39m
+    [33m? And I should see 2 payment records[39m
+        [33mUndefined. Implement with the following snippet:[39m
+        [33m[39m
+        [33m  Then('I should see {int} payment records', function (int) {[39m
+        [33m  // Then('I should see {float} payment records', function (float) {[39m
+        [33m    // Write code here that turns the phrase above into concrete actions[39m
+        [33m    return 'pending';[39m
+        [33m  });[39m
+        [33m[39m
+    [36m- And I should see the dates of each payment[39m # [90mtests/steps/payment-steps.ts:175[39m
+    [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+18) Scenario: Admin records failed payment # [90mtests/features/payment-processing.feature:64[39m
+    [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+    [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+    [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+        [32m| name |[39m
+        [32m| WiFi |[39m
+    [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+        [32m| name        | capacity |[39m
+        [32m| Ocean Suite | 4        |[39m
+    [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+        [32m| name     | email            |[39m
+        [32m| John Doe | john@example.com |[39m
+    [32m✔ Given a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 500[39m # [90mtests/steps/booking-steps.ts:113[39m
+    [32m✔ When I record a payment attempt of $500 that fails[39m # [90mtests/steps/payment-steps.ts:90[39m
+    [32m✔ Then the payment should be saved with status "failed"[39m # [90mtests/steps/payment-steps.ts:151[39m
+    [33m? And the booking should not show as paid[39m
+        [33mUndefined. Implement with the following snippet:[39m
+        [33m[39m
+        [33m  Then('the booking should not show as paid', function () {[39m
+        [33m    // Write code here that turns the phrase above into concrete actions[39m
+        [33m    return 'pending';[39m
+        [33m  });[39m
+        [33m[39m
+    [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+19) Scenario: Admin processes refund # [90mtests/features/payment-processing.feature:70[39m
+    [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+    [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+    [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+        [32m| name |[39m
+        [32m| WiFi |[39m
+    [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+        [32m| name        | capacity |[39m
+        [32m| Ocean Suite | 4        |[39m
+    [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+        [32m| name     | email            |[39m
+        [32m| John Doe | john@example.com |[39m
+    [32m✔ Given a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 500[39m # [90mtests/steps/booking-steps.ts:113[39m
+    [33m? And a completed payment of $500 exists for the booking[39m
+        [33mUndefined. Implement with the following snippet:[39m
+        [33m[39m
+        [33m  Given('a completed payment of ${int} exists for the booking', function (int) {[39m
+        [33m  // Given('a completed payment of ${float} exists for the booking', function (float) {[39m
+        [33m    // Write code here that turns the phrase above into concrete actions[39m
+        [33m    return 'pending';[39m
+        [33m  });[39m
+        [33m[39m
+    [36m- When I process a refund of $500 for the booking[39m # [90mtests/steps/payment-steps.ts:109[39m
+    [36m- Then the payment should have status "refunded"[39m # [90mtests/steps/payment-steps.ts:217[39m
+    [36m- And the booking should show as refunded[39m # [90mtests/steps/payment-steps.ts:189[39m
+    [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+20) Scenario: Admin cannot overpay a booking # [90mtests/features/payment-processing.feature:89[39m
+    [32m✔ Before[39m # [90mtests/support/hooks.ts:34[39m
+    [32m✔ Given I am authenticated as an admin[39m # [90mtests/steps/unit-steps.ts:7[39m
+    [32m✔ And the following amenities exist:[39m # [90mtests/steps/unit-steps.ts:12[39m
+        [32m| name |[39m
+        [32m| WiFi |[39m
+    [32m✔ And the following units exist:[39m # [90mtests/steps/unit-steps.ts:20[39m
+        [32m| name        | capacity |[39m
+        [32m| Ocean Suite | 4        |[39m
+    [32m✔ And the following guests exist:[39m # [90mtests/steps/guest-steps.ts:7[39m
+        [32m| name     | email            |[39m
+        [32m| John Doe | john@example.com |[39m
+    [32m✔ Given a booking exists for guest "John Doe" in unit "Ocean Suite" with total amount 500[39m # [90mtests/steps/booking-steps.ts:113[39m
+    [31m✖ When I try to record a payment of $600 for the booking[39m # [90mtests/steps/payment-steps.ts:117[39m
+        [31mError: Payment amount exceeds booking total[39m
+        [31m    at TestWorld.<anonymous> (/Users/alex/Projects/rental-property-backend/tests/steps/payment-steps.ts:125:11)[39m
+    [36m- Then I should see an error "Payment amount exceeds booking total"[39m # [90mtests/steps/interaction-steps.ts:191[39m
+    [36m- And the payment should not be saved[39m # [90mtests/steps/payment-steps.ts:223[39m
+    [32m✔ After[39m # [90mtests/support/hooks.ts:43[39m
+
+63 scenarios ([31m7 failed[39m, [33m13 undefined[39m, [32m43 passed[39m)
+456 steps ([31m7 failed[39m, [33m15 undefined[39m, [36m27 skipped[39m, [32m407 passed[39m)
+0m00.118s (executing steps: 0m00.017s)

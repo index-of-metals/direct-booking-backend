@@ -5,4 +5,4 @@ Revisions to the BDD Plan And Responses To Open Questions
 - Use Sqlite for the tests and MySql for CI/CD and production. The Keystone documentation uses Jest, and sets the test database url as file:./test-${process.env.JEST_WORKER_ID}.db so that tests can use one database per Jest worker thred and run each suite in parallel. This seems like a good plan.
 - Mock stripe calls for unit and integration tests, once we get closer to deploying we will start to use Stripe testing API for acceptance/e2e tests.
 - Implement a simple authentication scheme for the tests
-- Create seed scripts for sample data
+- Create seed scripts for sample datad

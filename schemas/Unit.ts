@@ -3,7 +3,6 @@
 import { list } from '@keystone-6/core'
 import { allowAll } from '@keystone-6/core/access'
 import { text, relationship, integer } from '@keystone-6/core/fields'
-import { document } from '@keystone-6/fields-document'
 import { adminOnly } from './access'
 
 export const Unit = list({
@@ -13,10 +12,7 @@ export const Unit = list({
   },
   fields: {
     name: text({ validation: { isRequired: true } }),
-    description: document({
-      formatting: true,
-      dividers: true,
-    }),
+    description: text({ ui: { displayMode: 'textarea' } }),
     capacity: integer({ validation: { isRequired: true } }),
     amenities: relationship({
       ref: 'Amenity',

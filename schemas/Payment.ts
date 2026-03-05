@@ -2,11 +2,10 @@
 
 import { list } from '@keystone-6/core'
 import { allowAll } from '@keystone-6/core/access'
-import { text, relationship, decimal, timestamp, select } from '@keystone-6/core/fields'
+import { text, relationship, float, timestamp, select } from '@keystone-6/core/fields'
 
 export const paymentStatus = {
   no_payment: 'no_payment',
-  partial: 'partial',
   completed: 'completed',
   failed: 'failed',
   refunded: 'refunded',
@@ -20,19 +19,18 @@ export const Payment = list({
       isIndexed: 'unique',
     }),
     booking: relationship({
-      ref: 'Booking',
+      ref: 'Booking.payments',
       many: false,
     }),
     guest: relationship({
       ref: 'Guest',
       many: false,
     }),
-    amount: decimal({ precision: 10, scale: 2 }),
+    amount: float(),
     status: select({
       type: 'enum',
       options: [
         { label: 'No Payment', value: paymentStatus.no_payment },
-        { label: 'Partial', value: paymentStatus.partial },
         { label: 'Completed', value: paymentStatus.completed },
         { label: 'Failed', value: paymentStatus.failed },
         { label: 'Refunded', value: paymentStatus.refunded },

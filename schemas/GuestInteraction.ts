@@ -3,7 +3,6 @@
 import { list } from '@keystone-6/core'
 import { allowAll } from '@keystone-6/core/access'
 import { text, relationship, timestamp, select } from '@keystone-6/core/fields'
-import { document } from '@keystone-6/fields-document'
 
 export const interactionType = {
   phone: 'phone',
@@ -34,10 +33,7 @@ export const GuestInteraction = list({
     }),
     date: timestamp({ validation: { isRequired: true } }),
     summary: text({ validation: { isRequired: true } }),
-    details: document({
-      formatting: true,
-      dividers: true,
-    }),
+    details: text({ ui: { displayMode: 'textarea' } }),
     outcome: text(),
   },
 })

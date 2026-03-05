@@ -388,14 +388,16 @@ Based on the requirements and scenarios, the following lists need to be defined:
 
 | Action | Admin | Booking Agent |
 |--------|-------|---------------|
-| Create/Edit/Delete Amenities | ✅ | ❌ |
-| Create/Edit/Delete Units | ✅ | ❌ |
-| Create/Edit/Delete Bookings | ✅ | ✅ |
-| Create/Edit/Delete Guests | ✅ | ✅ |
-| Create/Edit/Delete Payments | ✅ | ✅ |
-| Create/Edit/Delete Issues | ✅ | ✅ |
-| Create/Edit/Delete Interactions | ✅ | ✅ |
-| View All | ✅ | ✅ |
+| Create Users | YES | NO |
+| Edit/Delete Users | YES | NO |
+| Create/Edit/Delete Amenities | YES | NO |
+| Create/Edit/Delete Units | YES | NO |
+| Create/Edit/Delete Bookings | YES | YES |
+| Create/Edit/Delete Guests | YES | YES |
+| Create/Edit/Delete Payments | YES | YES |
+| Create/Edit/Delete Issues | YES | YES |
+| Create/Edit/Delete Interactions | YES | YES |
+| View All | YES | YES |
 
 ---
 
@@ -420,26 +422,28 @@ Based on the requirements and scenarios, the following lists need to be defined:
 - [x] Implement role-based access control
 
 ### Phase 3: Feature File Development
-- [ ] Create `tests/features/unit-management.feature`
-- [ ] Create `tests/features/guest-management.feature`
-- [ ] Create `tests/features/booking-calendar.feature`
-- [ ] Create `tests/features/payment-processing.feature`
-- [ ] Create `tests/features/issue-reporting.feature`
-- [ ] Create `tests/features/guest-interactions.feature`
+- [x] Create `tests/features/unit-management.feature`
+- [x] Create `tests/features/guest-management.feature`
+- [x] Create `tests/features/booking-calendar.feature`
+- [x] Create `tests/features/payment-processing.feature`
+- [x] Create `tests/features/issue-reporting.feature`
+- [x] Create `tests/features/guest-interactions.feature`
 
 ### Phase 4: Step Definitions
-- [ ] Create `tests/steps/unit-steps.ts`
-- [ ] Create `tests/steps/guest-steps.ts`
-- [ ] Create `tests/steps/booking-steps.ts`
-- [ ] Create `tests/steps/payment-steps.ts`
-- [ ] Create `tests/steps/issue-steps.ts`
-- [ ] Create `tests/steps/interaction-steps.ts`
+- [x] Create `tests/support/world.ts` for test context
+- [x] Create `tests/support/hooks.ts` for setup/teardown
+- [x] Create `tests/steps/unit-steps.ts`
+- [x] Create `tests/steps/guest-steps.ts`
+- [x] Create `tests/steps/booking-steps.ts`
+- [x] Create `tests/steps/payment-steps.ts`
+- [x] Create `tests/steps/issue-steps.ts`
+- [x] Create `tests/steps/interaction-steps.ts`
 
 ### Phase 5: Integration
-- [ ] Implement Stripe payment integration
-- [ ] Add React Big Calendar for individual unit views
-- [ ] Create aggregated list view for master bookings
-- [ ] Add booking overlap validation hook
+- [x] Implement Stripe payment integration (`lib/stripe.ts`)
+- [x] Add booking overlap validation hook (`lib/validation.ts`)
+- [x] Add React Big Calendar utilities (`lib/calendar.ts`)
+- [x] Create aggregated list view utilities (`lib/calendar.ts`)
 
 ---
 
