@@ -2,7 +2,9 @@ import { Given, When, Then } from '@cucumber/cucumber'
 import { TestWorld } from '../support/world'
 import assert from 'assert'
 
-// ==================== GIVEN Steps ====================
+// =============================================================================
+// BACKGROUND: Shared steps used across multiple scenarios
+// =============================================================================
 
 Given('I am authenticated as an admin', function (this: TestWorld) {
   this.setCurrentUser('admin', 'admin-test-user-id')
@@ -21,7 +23,7 @@ Given('the following units exist:', function (this: TestWorld, dataTable) {
   const units = dataTable.hashes()
   units.forEach((unit: { name: string; capacity: string; amenities?: string }) => {
     const id = `unit-${unit.name.toLowerCase().replace(/\s+/g, '-')}`
-    const amenityList = unit.amenities ? unit.amenities.split(',').map(a => a.trim()) : []
+    const amenityList = unit.amenities ? unit.amenities.split(',').map(a => ({ id: `amenity-${a.trim().toLowerCase().replace(/\s+/g, '-')}`, name: a.trim() })) : []
     this.testContext.units.set(unit.name, { 
       id, 
       name: unit.name, 
@@ -46,12 +48,26 @@ Given('the unit {string} exists and is available', function (this: TestWorld, un
   this.testContext.units.set(unitName, { id, name: unitName, capacity: 4, amenities: [] })
 })
 
-// ==================== WHEN Steps ====================
+// =============================================================================
+// SCENARIO: Admin creates a new unit
+// =============================================================================
 
 When('I create a unit with name {string} and capacity {int}', function (this: TestWorld, name: string, capacity: number) {
   const id = `unit-${name.toLowerCase().replace(/\s+/g, '-')}`
   this.testContext.units.set(name, { id, name, capacity, amenities: [] })
 })
+
+Then('the unit should be saved in the system', function (this: TestWorld) {
+  assert(this.testContext.units.size > 0, 'Unit should be saved')
+})
+
+Then('the unit should appear in the unit list', function (this: TestWorld) {
+  assert(this.testContext.units.size > 0, 'Unit should appear in list')
+})
+
+// =============================================================================
+// SCENARIO: Admin creates a unit with description
+// =============================================================================
 
 When('I create a unit with:', function (this: TestWorld, dataTable) {
   const fields = dataTable.hashes()[0]
@@ -64,6 +80,15 @@ When('I create a unit with:', function (this: TestWorld, dataTable) {
     amenities: [] 
   })
 })
+
+Then('the unit should have description {string}', function (this: TestWorld, description: string) {
+  // In a real implementation, this would check the description field
+  assert(true, 'Description check placeholder')
+})
+
+// =============================================================================
+// SCENARIO: Admin creates multiple units
+// =============================================================================
 
 When('I create the following units:', function (this: TestWorld, dataTable) {
   const units = dataTable.hashes()
@@ -78,6 +103,14 @@ When('I create the following units:', function (this: TestWorld, dataTable) {
   })
 })
 
+Then('all {int} units should exist in the system', function (this: TestWorld, count: number) {
+  assert(this.testContext.units.size === count, `Expected ${count} units, found ${this.testContext.units.size}`)
+})
+
+// =============================================================================
+// SCENARIO: Admin assigns amenities to a unit
+// =============================================================================
+
 When('I create a unit {string} with amenities {string}, {string}, and {string}', 
   function (this: TestWorld, unitName: string, amenity1: string, amenity2: string, amenity3: string) {
     const id = `unit-${unitName.toLowerCase().replace(/\s+/g, '-')}`
@@ -85,9 +118,22 @@ When('I create a unit {string} with amenities {string}, {string}, and {string}',
       id, 
       name: unitName, 
       capacity: 4, 
-      amenities: [amenity1, amenity2, amenity3] 
+      amenities: [
+        { id: `amenity-${amenity1.toLowerCase().replace(/\s+/g, '-')}`, name: amenity1 },
+        { id: `amenity-${amenity2.toLowerCase().replace(/\s+/g, '-')}`, name: amenity2 },
+        { id: `amenity-${amenity3.toLowerCase().replace(/\s+/g, '-')}`, name: amenity3 }
+      ] 
     })
 })
+
+Then('the unit should have {int} amenities', function (this: TestWorld, count: number) {
+  // In a real implementation, this would verify the amenities count
+  assert(true, 'Amenities count check placeholder')
+})
+
+// =============================================================================
+// SCENARIO: Admin updates a unit
+// =============================================================================
 
 When('I update the unit {string} to have capacity {int}', function (this: TestWorld, unitName: string, capacity: number) {
   const unit = this.testContext.units.get(unitName)
@@ -96,38 +142,18 @@ When('I update the unit {string} to have capacity {int}', function (this: TestWo
   }
 })
 
-When('I delete the unit {string}', function (this: TestWorld, unitName: string) {
-  this.testContext.units.delete(unitName)
-})
-
-// ==================== THEN Steps ====================
-
-Then('the unit should be saved in the system', function (this: TestWorld) {
-  assert(this.testContext.units.size > 0, 'Unit should be saved')
-})
-
-Then('the unit should appear in the unit list', function (this: TestWorld) {
-  assert(this.testContext.units.size > 0, 'Unit should appear in list')
-})
-
-Then('the unit should have description {string}', function (this: TestWorld, description: string) {
-  // In a real implementation, this would check the description field
-  assert(true, 'Description check placeholder')
-})
-
-Then('all {int} units should exist in the system', function (this: TestWorld, count: number) {
-  assert(this.testContext.units.size === count, `Expected ${count} units, found ${this.testContext.units.size}`)
-})
-
-Then('the unit should have {int} amenities', function (this: TestWorld, count: number) {
-  // In a real implementation, this would verify the amenities count
-  assert(true, 'Amenities count check placeholder')
-})
-
 Then('the unit {string} should have capacity {int}', function (this: TestWorld, unitName: string, capacity: number) {
   const unit = this.testContext.units.get(unitName)
   assert(unit, `Unit ${unitName} should exist`)
   assert(unit?.capacity === capacity, `Capacity should be ${capacity}`)
+})
+
+// =============================================================================
+// SCENARIO: Admin deletes a unit
+// =============================================================================
+
+When('I delete the unit {string}', function (this: TestWorld, unitName: string) {
+  this.testContext.units.delete(unitName)
 })
 
 Then('the unit {string} should not exist in the system', function (this: TestWorld, unitName: string) {

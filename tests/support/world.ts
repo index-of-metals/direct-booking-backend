@@ -1,15 +1,61 @@
 import { World, IWorldOptions, setWorldConstructor } from '@cucumber/cucumber'
 
+// Import actual types from generated GraphQL schema
+import {
+  BookingStatusType,
+  PaymentStatusType,
+  IssuePriorityType,
+  IssueStatusType,
+  GuestInteractionTypeType,
+  UserRoleType,
+  Amenity,
+  Unit,
+  Guest,
+  Booking,
+  Payment,
+  Issue,
+  GuestInteraction,
+  User,
+} from '../../types/generated'
+
+// Re-export for use in step definitions
+export { 
+  BookingStatusType, 
+  PaymentStatusType, 
+  IssuePriorityType, 
+  IssueStatusType, 
+  GuestInteractionTypeType, 
+  UserRoleType,
+  Amenity,
+  Unit,
+  Guest,
+  Booking,
+  Payment,
+  Issue,
+  GuestInteraction,
+  User,
+}
+
+// Use generated types for test context with flexibility for test data
+// These allow both ID references and full objects for relationships
+export type TestAmenity = Amenity
+export type TestUnit = Unit
+export type TestGuest = Guest
+export type TestBooking = Booking
+export type TestPayment = Payment
+export type TestIssue = Issue
+export type TestInteraction = GuestInteraction
+
 export interface TestContext {
-  currentUser: { id: string; role: 'admin' | 'booking_agent' } | null
+  currentUser: { id: string; role: UserRoleType } | null
   authToken: string | null
-  amenities: Map<string, { id: string; name: string }>
-  units: Map<string, { id: string; name: string; capacity: number; amenities: string[] }>
-  guests: Map<string, { id: string; name: string; email: string; phone?: string }>
-  bookings: Map<string, { id: string; confirmationNumber: string; unitId: string; guestId: string; checkIn: Date; checkOut: Date; status: string; totalAmount?: number; notes?: string }>
-  payments: Map<string, { id: string; confirmationNumber: string; bookingId: string; guestId: string; amount: number; status: string; stripePaymentId?: string }>
-  issues: Map<string, { id: string; bookingId?: string; guestId: string; title: string; description?: string; priority: string; status: string }>
-  interactions: Map<string, { id: string; guestId: string; bookingId?: string; type: string; date: Date; summary: string; details?: string; outcome?: string }>
+  amenities: Map<string, any>
+  units: Map<string, any>
+  guests: Map<string, any>
+  bookings: Map<string, any>
+  payments: Map<string, any>
+  issues: Map<string, any>
+  interactions: Map<string, any>
   lastError: string | null
   apiUrl: string
   lastViewedUnit: string | null
@@ -17,6 +63,19 @@ export interface TestContext {
   viewedMasterCalendar: boolean
   masterCalendarBookings: any[]
   currentGuests: string[]
+  // Booking UI workflow properties
+  currentPage: string | null
+  viewingAvailableUnits: boolean
+  creatingBooking: boolean
+  bookingFormOpen: boolean
+  selectedCheckIn: Date | null
+  selectedCheckOut: Date | null
+  availableUnits: any[]
+  selectedUnit: any | null
+  selectedGuest: any | null
+  bookingConfirmed: boolean
+  creatingNewGuest: boolean
+  searchResults: any[]
 }
 
 // Create initial context
@@ -38,6 +97,19 @@ export function createTestContext(): TestContext {
     viewedMasterCalendar: false,
     masterCalendarBookings: [],
     currentGuests: [],
+    // Booking UI workflow properties
+    currentPage: null,
+    viewingAvailableUnits: false,
+    creatingBooking: false,
+    bookingFormOpen: false,
+    selectedCheckIn: null,
+    selectedCheckOut: null,
+    availableUnits: [],
+    selectedUnit: null,
+    selectedGuest: null,
+    bookingConfirmed: false,
+    creatingNewGuest: false,
+    searchResults: [],
   }
 }
 
@@ -64,10 +136,42 @@ export class TestWorld extends World {
     this.testContext.interactions.clear()
   }
 
-  generateConfirmationNumber(prefix: string = 'CONF'): string {
-    const timestamp = Date.now().toString(36).toUpperCase()
-    const random = Math.random().toString(36).substring(2, 6).toUpperCase()
-    return `${prefix}-${timestamp}-${random}`
+  generateConfirmationNumber(): string {
+    // Generate exactly 8 characters: 2 letters + 6 alphanumeric
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+    let result = ''
+    // First 2 characters as letters
+    for (let i = 0; i < 2; i++) {
+      result += chars.charAt(Math.floor(Math.random() * 26))
+    }
+    // Next 6 characters as alphanumeric
+    for (let i = 0; i < 6; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length))
+    }
+    return result
+  }
+
+  // Helper method to simulate availability check for booking UI
+  updateAvailableUnits() {
+    const allUnits = Array.from(this.testContext.units.values())
+    const checkIn = this.testContext.selectedCheckIn
+    const checkOut = this.testContext.selectedCheckOut
+    
+    if (!checkIn || !checkOut) {
+      this.testContext.availableUnits = []
+      return
+    }
+    
+    const existingBookings = Array.from(this.testContext.bookings.values())
+    
+    this.testContext.availableUnits = allUnits.filter((unit: any) => {
+      const unitBookings = existingBookings.filter((b: any) => b.unitId === unit.id)
+      const hasOverlap = unitBookings.some((b: any) => 
+        b.status !== 'cancelled' &&
+        !(b.checkOut <= checkIn || b.checkIn >= checkOut)
+      )
+      return !hasOverlap
+    })
   }
 }
 

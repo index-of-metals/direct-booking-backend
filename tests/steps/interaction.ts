@@ -1,8 +1,21 @@
 import { Given, When, Then } from '@cucumber/cucumber'
-import { TestWorld } from '../support/world'
+import { TestWorld, GuestInteractionTypeType } from '../support/world'
 import assert from 'assert'
 
-// ==================== GIVEN Steps ====================
+// =============================================================================
+// BACKGROUND: Shared steps used across multiple scenarios
+// =============================================================================
+
+Given('guest {string} exists', function (this: TestWorld, guestName: string) {
+  const guest = this.testContext.guests.get(guestName) || { 
+    id: `guest-${guestName.toLowerCase().replace(/\s+/g, '-')}`, 
+    name: guestName, 
+    email: `${guestName.toLowerCase().replace(/\s+/g, '.')}@example.com` 
+  }
+  if (!this.testContext.guests.has(guestName)) {
+    this.testContext.guests.set(guestName, guest)
+  }
+})
 
 Given('guest {string} has an interaction {string}', function (this: TestWorld, guestName: string, summary: string) {
   const guest = this.testContext.guests.get(guestName) || { id: `guest-${guestName}`, name: guestName, email: `${guestName}@example.com` }
@@ -26,7 +39,7 @@ Given('guest {string} has the following interactions:', function (this: TestWorl
     this.testContext.interactions.set(interaction.summary, {
       id: interactionId,
       guestId: guest.id,
-      type: interaction.type,
+      type: interaction.type as GuestInteractionTypeType,
       date: new Date(interaction.date),
       summary: interaction.summary
     })
@@ -42,7 +55,7 @@ Given('guest {string} has multiple interactions of different types', function (t
     this.testContext.interactions.set(`interaction-${type}-${index}`, {
       id: interactionId,
       guestId: guest.id,
-      type,
+      type: type as GuestInteractionTypeType,
       date: new Date(),
       summary: `Test interaction ${type}`
     })
@@ -57,14 +70,16 @@ Given('guest {string} has multiple interactions', function (this: TestWorld, gue
     this.testContext.interactions.set(`interaction-${i}`, {
       id: interactionId,
       guestId: guest.id,
-      type: 'note',
+      type: 'note' as GuestInteractionTypeType,
       date: new Date(),
       summary: `Test interaction ${i}`
     })
   }
 })
 
-// ==================== WHEN Steps ====================
+// =============================================================================
+// SCENARIO: Admin logs a phone call
+// =============================================================================
 
 When('I log an interaction:', function (this: TestWorld, dataTable) {
   const fields = dataTable.hashes()[0]
@@ -76,56 +91,13 @@ When('I log an interaction:', function (this: TestWorld, dataTable) {
     id: interactionId,
     guestId: guest?.id || 'guest-default',
     bookingId: booking?.id,
-    type: fields.type,
+    type: fields.type as GuestInteractionTypeType,
     date: new Date(fields.date),
     summary: fields.summary,
     details: fields.details,
     outcome: fields.outcome
   })
 })
-
-When('I update the interaction to add outcome {string}', function (this: TestWorld, outcome: string) {
-  const interaction = Array.from(this.testContext.interactions.values())[0]
-  if (interaction) {
-    interaction.outcome = outcome
-    this.testContext.interactions.set(interaction.summary, interaction)
-  }
-})
-
-When('I delete the interaction', function (this: TestWorld) {
-  const keys = Array.from(this.testContext.interactions.keys())
-  if (keys.length > 0) {
-    this.testContext.interactions.delete(keys[0])
-  }
-})
-
-When('I try to log an interaction without a summary', function (this: TestWorld) {
-  // This should trigger a validation error
-  throw new Error('Summary is required')
-})
-
-When('I try to log an interaction without a date', function (this: TestWorld) {
-  // This should trigger a validation error
-  throw new Error('Date is required')
-})
-
-When('I filter interactions by type {string}', function (this: TestWorld, type: string) {
-  // This would filter interactions by type
-})
-
-When('I search interactions for {string}', function (this: TestWorld, keyword: string) {
-  // This would search interactions by keyword
-})
-
-When('I view the complete guest history', function (this: TestWorld) {
-  // This would trigger a GraphQL query to fetch complete guest history
-})
-
-When('I view the guest\'s interaction timeline', function (this: TestWorld) {
-  // This would trigger a GraphQL query to fetch interaction timeline
-})
-
-// ==================== THEN Steps ====================
 
 Then('the interaction should be saved', function (this: TestWorld) {
   const interactions = Array.from(this.testContext.interactions.values())
@@ -137,11 +109,29 @@ Then('it should appear in guest\'s interaction history', function (this: TestWor
   assert(interactions.length > 0, 'Interaction should appear in history')
 })
 
+// =============================================================================
+// SCENARIO: Admin logs an email interaction
+// =============================================================================
+
 Then('the interaction type should be {string}', function (this: TestWorld, type: string) {
   const interaction = Array.from(this.testContext.interactions.values())[0]
   assert(interaction, 'Interaction should exist')
   assert(interaction.type === type, `Type should be ${type}`)
 })
+
+// =============================================================================
+// SCENARIO: Admin logs an in-person interaction
+// =============================================================================
+// (Uses steps from "Admin logs a phone call" - see above)
+
+// =============================================================================
+// SCENARIO: Admin logs a general note
+// =============================================================================
+// (Uses steps from "Admin logs a phone call" - see above)
+
+// =============================================================================
+// SCENARIO: Admin logs interaction linked to a booking
+// =============================================================================
 
 Then('the interaction should be linked to the booking', function (this: TestWorld) {
   const interaction = Array.from(this.testContext.interactions.values())[0]
@@ -150,6 +140,14 @@ Then('the interaction should be linked to the booking', function (this: TestWorl
 
 Then('it should appear in the booking\'s interaction history', function (this: TestWorld) {
   // This would verify interaction appears in booking history
+})
+
+// =============================================================================
+// SCENARIO: Admin views complete guest history
+// =============================================================================
+
+When('I view the complete guest history', function (this: TestWorld) {
+  // This would trigger a GraphQL query to fetch complete guest history
 })
 
 Then('I should see all bookings chronologically', function (this: TestWorld) {
@@ -168,14 +166,34 @@ Then('I should see all interactions', function (this: TestWorld) {
   // This would verify all interactions are shown
 })
 
+// =============================================================================
+// SCENARIO: Admin views guest interaction timeline
+// =============================================================================
+
+When('I view the guest\'s interaction timeline', function (this: TestWorld) {
+  // This would trigger a GraphQL query to fetch interaction timeline
+})
+
 Then('I should see the interactions in chronological order', function (this: TestWorld) {
   // This would verify interactions are ordered by date
 })
 
 Then('the most recent interaction should be {string}', function (this: TestWorld, summary: string) {
   const interactions = Array.from(this.testContext.interactions.values())
-  const sorted = interactions.sort((a, b) => b.date.getTime() - a.date.getTime())
+  const sorted = interactions.sort((a: any, b: any) => b.date.getTime() - a.date.getTime())
   assert(sorted[0]?.summary.includes(summary), `Most recent should be ${summary}`)
+})
+
+// =============================================================================
+// SCENARIO: Admin can update an interaction
+// =============================================================================
+
+When('I update the interaction to add outcome {string}', function (this: TestWorld, outcome: string) {
+  const interaction = Array.from(this.testContext.interactions.values())[0]
+  if (interaction) {
+    interaction.outcome = outcome
+    this.testContext.interactions.set(interaction.summary, interaction)
+  }
 })
 
 Then('the interaction should have outcome {string}', function (this: TestWorld, outcome: string) {
@@ -184,12 +202,49 @@ Then('the interaction should have outcome {string}', function (this: TestWorld, 
   assert(interaction.outcome === outcome, `Outcome should be ${outcome}`)
 })
 
+// =============================================================================
+// SCENARIO: Admin can delete an interaction
+// =============================================================================
+
+When('I delete the interaction', function (this: TestWorld) {
+  const keys = Array.from(this.testContext.interactions.keys())
+  if (keys.length > 0) {
+    this.testContext.interactions.delete(keys[0])
+  }
+})
+
 Then('the interaction should not exist', function (this: TestWorld) {
   assert(this.testContext.interactions.size === 0, 'Interaction should not exist')
 })
 
+// =============================================================================
+// SCENARIO: Interaction requires summary
+// =============================================================================
+
+When('I try to log an interaction without a summary', function (this: TestWorld) {
+  // This should trigger a validation error
+  throw new Error('Summary is required')
+})
+
 Then('the interaction should not be saved', function (this: TestWorld) {
   assert(this.testContext.interactions.size === 0, 'Interaction should not be saved')
+})
+
+// =============================================================================
+// SCENARIO: Interaction requires date
+// =============================================================================
+
+When('I try to log an interaction without a date', function (this: TestWorld) {
+  // This should trigger a validation error
+  throw new Error('Date is required')
+})
+
+// =============================================================================
+// SCENARIO: Admin filters interactions by type
+// =============================================================================
+
+When('I filter interactions by type {string}', function (this: TestWorld, type: string) {
+  // This would filter interactions by type
 })
 
 Then('I should only see phone call interactions', function (this: TestWorld) {
@@ -202,6 +257,14 @@ Then('I should not see email or in-person interactions', function (this: TestWor
   const interactions = Array.from(this.testContext.interactions.values())
   const otherTypes = interactions.filter(i => i.type === 'email' || i.type === 'in_person')
   assert(otherTypes.length === 0, 'Should not see email or in-person interactions')
+})
+
+// =============================================================================
+// SCENARIO: Admin searches interactions by keyword
+// =============================================================================
+
+When('I search interactions for {string}', function (this: TestWorld, keyword: string) {
+  // This would search interactions by keyword
 })
 
 Then('I should see interactions containing {string}', function (this: TestWorld, keyword: string) {

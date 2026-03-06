@@ -3,27 +3,39 @@
   "version": "1.0.3",
   "private": true,
   "scripts": {
-    "dev": "keystone dev",
+    "dev": "npm run codegen && keystone dev",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:ui": "playwright test --ui",
     "start": "keystone start",
-    "build": "keystone build",
+    "build": "npm run codegen && keystone build",
     "test": "cucumber-js",
-    "test:report": "cucumber-js --format html:reports/cucumber-report.html"
+    "test:report": "cucumber-js --format html:reports/cucumber-report.html",
+    "generate:types": "graphql-codegen --config codegen.ts",
+    "codegen": "graphql-codegen --config codegen.ts",
+    "prebuild": "npm run codegen"
   },
   "dependencies": {
+    "@apollo/client": "^3.14.0",
     "@keystone-6/auth": "^8.0.0",
     "@keystone-6/core": "^6.0.0",
     "@keystone-6/fields-document": "^9.0.0",
     "@testing-library/jest-dom": "^6.9.1",
+    "date-fns": "^4.1.0",
     "react-big-calendar": "^1.19.4",
     "stripe": "^20.4.0"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^12.7.0",
     "@cucumber/pretty-formatter": "^3.2.0",
+    "@graphql-codegen/cli": "^6.1.2",
+    "@graphql-codegen/client-preset": "^5.2.3",
+    "@graphql-codegen/typescript": "^5.0.8",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^25.3.3",
     "@types/supertest": "^7.2.0",
+    "playwright-bdd": "^8.4.2",
     "supertest": "^7.2.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"

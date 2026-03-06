@@ -7,7 +7,8 @@ import { text } from '@keystone-6/core/fields'
 export const Guest = list({
   access: allowAll,
   fields: {
-    name: text({ validation: { isRequired: true } }),
+    firstName: text({ validation: { isRequired: true } }),
+    lastName: text({ validation: { isRequired: true } }),
     email: text({ validation: { isRequired: true } }),
     phone: text(),
     notes: text({ ui: { displayMode: 'textarea' } }),

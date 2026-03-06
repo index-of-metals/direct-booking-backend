@@ -27,17 +27,20 @@ model Amenity {
 }
 
 model Unit {
-  id                String    @id @default(cuid())
-  name              String    @default("")
-  description       String    @default("")
-  capacity          Int
-  amenities         Amenity[] @relation("Unit_amenities")
-  from_Booking_unit Booking[] @relation("Booking_unit")
+  id          String    @id @default(cuid())
+  name        String    @default("")
+  description String    @default("")
+  capacity    Int
+  price       Float     @default(100)
+  amenities   Amenity[] @relation("Unit_amenities")
+  isReady     Boolean   @default(false)
+  bookings    Booking[] @relation("Booking_unit")
 }
 
 model Guest {
   id                          String             @id @default(cuid())
-  name                        String             @default("")
+  firstName                   String             @default("")
+  lastName                    String             @default("")
   email                       String             @default("")
   phone                       String             @default("")
   notes                       String             @default("")

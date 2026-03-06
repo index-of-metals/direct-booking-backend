@@ -168,8 +168,12 @@ type Unit {
   name: String
   description: String
   capacity: Int
+  price: Float
   amenities(where: AmenityWhereInput! = {}, orderBy: [AmenityOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: AmenityWhereUniqueInput): [Amenity!]
   amenitiesCount(where: AmenityWhereInput! = {}): Int
+  isReady: Boolean
+  bookings(where: BookingWhereInput! = {}, orderBy: [BookingOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: BookingWhereUniqueInput): [Booking!]
+  bookingsCount(where: BookingWhereInput! = {}): Int
 }
 
 input UnitWhereUniqueInput {
@@ -184,7 +188,10 @@ input UnitWhereInput {
   name: StringFilter
   description: StringFilter
   capacity: IntFilter
+  price: FloatFilter
   amenities: AmenityManyRelationFilter
+  isReady: BooleanFilter
+  bookings: BookingManyRelationFilter
 }
 
 input IntFilter {
@@ -198,10 +205,32 @@ input IntFilter {
   not: IntFilter
 }
 
+input FloatFilter {
+  equals: Float
+  in: [Float!]
+  notIn: [Float!]
+  lt: Float
+  lte: Float
+  gt: Float
+  gte: Float
+  not: FloatFilter
+}
+
 input AmenityManyRelationFilter {
   every: AmenityWhereInput
   some: AmenityWhereInput
   none: AmenityWhereInput
+}
+
+input BooleanFilter {
+  equals: Boolean
+  not: BooleanFilter
+}
+
+input BookingManyRelationFilter {
+  every: BookingWhereInput
+  some: BookingWhereInput
+  none: BookingWhereInput
 }
 
 input UnitOrderByInput {
@@ -209,13 +238,18 @@ input UnitOrderByInput {
   name: OrderDirection
   description: OrderDirection
   capacity: OrderDirection
+  price: OrderDirection
+  isReady: OrderDirection
 }
 
 input UnitUpdateInput {
   name: String
   description: String
   capacity: Int
+  price: Float
   amenities: AmenityRelateToManyForUpdateInput
+  isReady: Boolean
+  bookings: BookingRelateToManyForUpdateInput
 }
 
 input AmenityRelateToManyForUpdateInput {
@@ -223,6 +257,13 @@ input AmenityRelateToManyForUpdateInput {
   set: [AmenityWhereUniqueInput!]
   create: [AmenityCreateInput!]
   connect: [AmenityWhereUniqueInput!]
+}
+
+input BookingRelateToManyForUpdateInput {
+  disconnect: [BookingWhereUniqueInput!]
+  set: [BookingWhereUniqueInput!]
+  create: [BookingCreateInput!]
+  connect: [BookingWhereUniqueInput!]
 }
 
 input UnitUpdateArgs {
@@ -234,7 +275,10 @@ input UnitCreateInput {
   name: String
   description: String
   capacity: Int
+  price: Float
   amenities: AmenityRelateToManyForCreateInput
+  isReady: Boolean
+  bookings: BookingRelateToManyForCreateInput
 }
 
 input AmenityRelateToManyForCreateInput {
@@ -242,9 +286,15 @@ input AmenityRelateToManyForCreateInput {
   connect: [AmenityWhereUniqueInput!]
 }
 
+input BookingRelateToManyForCreateInput {
+  create: [BookingCreateInput!]
+  connect: [BookingWhereUniqueInput!]
+}
+
 type Guest {
   id: ID!
-  name: String
+  firstName: String
+  lastName: String
   email: String
   phone: String
   notes: String
@@ -259,7 +309,8 @@ input GuestWhereInput {
   OR: [GuestWhereInput!]
   NOT: [GuestWhereInput!]
   id: IDFilter
-  name: StringFilter
+  firstName: StringFilter
+  lastName: StringFilter
   email: StringFilter
   phone: StringFilter
   notes: StringFilter
@@ -267,14 +318,16 @@ input GuestWhereInput {
 
 input GuestOrderByInput {
   id: OrderDirection
-  name: OrderDirection
+  firstName: OrderDirection
+  lastName: OrderDirection
   email: OrderDirection
   phone: OrderDirection
   notes: OrderDirection
 }
 
 input GuestUpdateInput {
-  name: String
+  firstName: String
+  lastName: String
   email: String
   phone: String
   notes: String
@@ -286,7 +339,8 @@ input GuestUpdateArgs {
 }
 
 input GuestCreateInput {
-  name: String
+  firstName: String
+  lastName: String
   email: String
   phone: String
   notes: String
